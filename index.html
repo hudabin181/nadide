@@ -445,6 +445,7 @@ function findInBlock(txt,qkeys){
   return out;
 }
 function findFolded(txt,fq){ // şapkadan bağımsız (uzun ifade araması)
+  const ft=fold(txt); for(const w of fq) if(!ft.includes(w)) return []; // hızlı ön eleme
   const toks=[]; TOKEN_RE.lastIndex=0; let m;
   while((m=TOKEN_RE.exec(txt))) toks.push([m.index,m.index+m[0].length,fold(m[0])]);
   const out=[];
@@ -502,7 +503,7 @@ async function showContext(title,matcher,sids,inPanel){
 const termMatcher=i=>{const qs=qOf(i);return txt=>{let r=[];for(const q of qs) r=r.concat(findInBlock(txt,q));return r.sort((a,b)=>a[0]-b[0]);};};
 
 // =================== KELİME ARA ===================
-let SUG=[], SUGI=-1;
+let SUG=[], SUGI=-1, SEARCH_TOKEN=0;
 function suggest(){
   const raw=$('a-q').value.trim(); const box=$('a-sugg');
   if(raw.length<2){box.classList.remove('on');return;}
@@ -517,7 +518,7 @@ function suggest(){
 function pickSug(k){ $('a-q').value=TERMS[SUG[k]]; $('a-sugg').classList.remove('on'); showTerm(SUG[k]); }
 function runSearch(){
   const raw=$('a-q').value.trim(); $('a-sugg').classList.remove('on'); if(!raw) return;
-  buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
+  SEARCH_TOKEN++; buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
   let hit=-1;
   if(words===1){ for(let i=0;i<TERMS.length;i++) if(NW[i]===0&&FOLD[i]===q){hit=i;break;} if(hit<0&&FORM2ROOT.has(q)) hit=FORM2ROOT.get(q); }
   else if(words<=3){ for(let i=0;i<TERMS.length;i++) if(NW[i]===words&&FOLD[i]===q){hit=i;break;} }
@@ -539,10 +540,23 @@ async function fullText(raw){
   const fq=raw.split(/\s+/).map(fold).filter(Boolean);
   $('a-res').classList.remove('hidden'); $('a-word').textContent=raw; $('a-forms').innerHTML=''; $('a-books').innerHTML='';
   const per=new Float64Array(SECS.length);
-  for(let s=0;s<SECS.length;s++){
-    const blocks=await loadText(s); for(const [,txt] of blocks) per[s]+=findFolded(txt,fq).length;
-    if(s%15===0) $('a-text').textContent=`Bütün metin taranıyor… %${Math.round(100*s/SECS.length)}`;
+  // dizinden aday bölümler: her kelimenin kökünün geçtiği bölümlerin kesişimi
+  let cand=null;
+  for(const w of new Set(fq)){
+    if(!FORM2ROOT.has(w)) continue;           // dizinde yoksa bu kelimeyle süzme
+    const i=FORM2ROOT.get(w), set=new Set();
+    for(let p=POFF[i];p<POFF[i+1];p++) set.add(PSID[p]);
+    cand=cand?new Set([...cand].filter(s=>set.has(s))):set;
   }
+  const list=cand?[...cand].sort((a,b)=>a-b):SECS.map((_,s)=>s);
+  let done=0; const tok=++SEARCH_TOKEN;
+  // bölümleri aynı anda 12'şer indir
+  const work=async()=>{ while(list.length){ const s=list.shift();
+    const blocks=await loadText(s); if(tok!==SEARCH_TOKEN) return;
+    for(const [,txt] of blocks) per[s]+=findFolded(txt,fq).length;
+    if(++done%10===0) $('a-text').textContent=`Metin taranıyor… ${done} bölüm`; } };
+  await Promise.all(Array.from({length:12},work));
+  if(tok!==SEARCH_TOKEN) return;
   renderBooks(raw,per,txt=>findFolded(txt,fq));
 }
 function renderBooks(label,per,matcher){
