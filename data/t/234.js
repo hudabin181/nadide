@@ -1,0 +1,1 @@
+RL_T(234,[["h","Asâ-yı Musa’dan Birinci Kısım"],["h","Denizli Hapsinin Bir Meyvesi"],["p","Zındıka ve küfr-ü mutlaka karşı Risale-i Nur’un bir müdafaanamesidir. Ve bu hapsimizde hakiki müdafaanamemiz dahi budur. Çünkü yalnız buna çalışıyoruz."],["p","Bu risale, Denizli Hapishanesinin bir meyvesi ve bir hatırası ve iki cuma gününün mahsulüdür."],["p","Said Nursî"],["p","***"]]);

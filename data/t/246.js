@@ -1,0 +1,1 @@
+RL_T(246,[["h","Asâ-yı Musa’dan İkinci Kısım"],["h","Hüccetullahi’l-Bâliğa Risalesi"],["p","On Bir Hüccet-i İmaniyedir"],["p","Bu risaleyi Ankara Ehl-i Vukufu çok takdir ettikleri gibi; bu defa da beraetimize ehemmiyetli bir sebep ve küfr-ü mutlakı kıran en keskin ve yüksek ve kuvvetli bir hüccet-i kātıa ve bürhan-ı bâhirdir."],["p","Said Nursî"],["p","***"]]);
