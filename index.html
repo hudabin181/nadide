@@ -279,21 +279,30 @@ dialog li{margin:6px 0}
 let BOOKS=[], SECS=[], RAW=null;
 let TERMS=[], NW=null, POFF=null, PSID=null, PCNT=null, TOT=null, FOLD=null, FORM2ROOT=null;
 const FORMS={}, TEXT={}, TEXTWAIT={};
-function RL_SECTIONS(d){BOOKS=d.books;SECS=d.sections;window.INDEX_PARTS=d.indexParts||1;}
+function RL_SECTIONS(d){BOOKS=d.books;SECS=d.sections;window.INDEX_PARTS=d.indexParts||1;window.WORD_PARTS=d.wordParts||d.indexParts||1;if(d.ver)BUST=d.ver;}
 function RL_INDEX(s){RAW=RAW?RAW+'\n'+s:s;}
 function RL_T(id,blocks){TEXT[id]=blocks;(TEXTWAIT[id]||[]).forEach(f=>f(blocks));delete TEXTWAIT[id];}
-const BUST=Date.now(); // veriler güncellenince tarayıcı eski kopyayı kullanmasın
-function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+'?v='+BUST;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s);});}
+// sections.js her açılışta taze alınır; diğer veriler onun sürüm damgasıyla istenir,
+// böylece tarayıcı bunları önbellekte tutar ve veri değişmedikçe yeniden indirmez
+let BUST=Date.now();
+function loadScript(src,ordered){return new Promise((ok,no)=>{const s=document.createElement('script');if(ordered)s.async=false;s.src=src+'?v='+BUST;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s);});}
+// parçaları aynı anda indirir, sırayla çalıştırır
+const loadParts=(a,b,msg)=>{let d=0;const n=b-a+1;return Promise.all(Array.from({length:n},(_,k)=>loadScript('data/index'+(a+k)+'.js',true).then(()=>msg&&msg(++d,n))));};
+let GROUPS_READY=false;
 function loadText(id){
   if(TEXT[id])return Promise.resolve(TEXT[id]);
   return new Promise((ok,no)=>{ if(TEXTWAIT[id]){TEXTWAIT[id].push(ok);return;} TEXTWAIT[id]=[ok]; loadScript('data/t/'+id+'.js').catch(no); });
 }
+// dizini ayrıştırır; ikinci çağrıda (kelime grupları) var olanın sonuna ekler
 function parseIndex(){
-  const lines=RAW.split('\n'); RAW=null; const n=lines.length;
-  TERMS=new Array(n); NW=new Uint8Array(n); POFF=new Uint32Array(n+1); TOT=new Uint32Array(n);
-  let cap=2600000; PSID=new Uint16Array(cap); PCNT=new Uint32Array(cap); let p=0;
-  for(let i=0;i<n;i++){
-    const L=lines[i], tab=L.indexOf('\t'), tab2=L.indexOf('\t',tab+1), end=tab2<0?L.length:tab2;
+  const lines=RAW.split('\n'); RAW=null; const n0=TERMS.length, n=n0+lines.length;
+  const grow=(A,len)=>{const a=new A.constructor(len); if(A) a.set(A.subarray(0,Math.min(A.length,len))); return a;};
+  if(n0){ NW=grow(NW,n); POFF=grow(POFF,n+1); TOT=grow(TOT,n); }
+  else { NW=new Uint8Array(n); POFF=new Uint32Array(n+1); TOT=new Uint32Array(n); }
+  let p=n0?POFF[n0]:0, cap=n0?PSID.length:1000000;
+  if(!n0){ PSID=new Uint16Array(cap); PCNT=new Uint32Array(cap); }
+  for(let i=n0;i<n;i++){
+    const L=lines[i-n0], tab=L.indexOf('\t'), tab2=L.indexOf('\t',tab+1), end=tab2<0?L.length:tab2;
     const term=L.slice(0,tab); TERMS[i]=term;
     let w=1; for(let k=0;k<term.length;k++) if(term.charCodeAt(k)===32) w++;
     if(tab2>=0){w=0;FORMS[i]=L.slice(tab2+1);}
@@ -310,7 +319,7 @@ function parseIndex(){
     }
     TOT[i]=tot;
   }
-  POFF[n]=p;
+  POFF[n]=p; FOLD=null; // arama için katlanmış liste yeniden kurulsun
 }
 
 // =================== yardımcılar ===================
@@ -367,6 +376,7 @@ function fillRef(){
 function computeOzgu(){
   const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value;
   const der=$('o-der').checked, N=SECS.length;
+  if(kind==='g'&&!GROUPS_READY){ autosize(); O.res=[]; $('o-count').textContent='…'; $('o-text').textContent='Kelime grupları yükleniyor, birkaç saniye sürer…'; $('o-list').innerHTML='<div class="spin"></div>'; $('o-more').innerHTML=''; return; }
   const tgt=new Uint8Array(N), inref=new Uint8Array(N);
   if(b<0) return computeOzguAll(kind,der);
   if(s<0) BOOKS[b].sections.forEach(id=>tgt[id]=1); else tgt[s]=1;
@@ -677,12 +687,14 @@ function initUI(){
   try{
     await loadScript('data/sections.js');
     $('loadmsg').textContent='Kelime dizini yükleniyor…';
-    // dizin parçalar hâlinde (barındırma servisinin dosya boyutu sınırı için)
-    const np=window.INDEX_PARTS||1;
-    for(let p=1;p<=np;p++){ $('loadmsg').textContent=`Kelime dizini yükleniyor… (${p}/${np})`; await loadScript('data/index'+p+'.js'); }
+    // önce yalnız kelimeler (küçük) — program bunlarla açılır; kelime grupları arkadan gelir
+    const np=window.INDEX_PARTS||1, wp=window.WORD_PARTS;
+    await loadParts(1,wp);
     $('loadmsg').textContent='Neredeyse hazır…';
     await new Promise(r=>setTimeout(r,30));
     parseIndex(); initUI(); computeOzgu();
+    if(wp<np) loadParts(wp+1,np).then(()=>{ parseIndex(); GROUPS_READY=true; if($('o-kind').value==='g') computeOzgu(); },()=>{});
+    else GROUPS_READY=true;
     const nWords=SECS.reduce((a,s)=>a+s.w,0); let nk=0; for(let i=0;i<NW.length;i++) if(NW[i]===0) nk++;
     $('stats').textContent=`${BOOKS.length} kitap · ${SECS.length} bölüm · ${fmt(nWords)} kelime · ${fmt(nk)} farklı kök`;
     $('loader').classList.add('done');
