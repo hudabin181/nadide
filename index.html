@@ -114,6 +114,11 @@ button{font:inherit;color:inherit}
 .sugg div b{font:600 18px var(--serif)}
 .sugg div span{font-size:12px;color:var(--faint)}
 .sugg div.act,.sugg div:hover{background:var(--accent-soft)}
+.sugg.hist{max-height:min(60vh,440px);overflow-y:auto}
+.sugg div.hh,.sugg div.hh:hover{cursor:default;background:none;padding:10px 18px 4px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.sugg div.hh button{border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;padding:0;text-transform:none;letter-spacing:0;font-size:12px}
+.sugg div.hi b{font:500 17px var(--serif)}
+.histbtn{border:0;background:none;color:var(--gold);cursor:pointer;font:inherit;font-size:13px;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
 .examples{margin-top:12px;font-size:13px;color:var(--muted)}
 .examples button{border:0;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:3px 11px;margin:3px 2px;cursor:pointer;font-size:13px}
 .wordhead h2{font:600 40px/1.1 var(--serif);margin:0}
@@ -236,7 +241,7 @@ dialog li{margin:6px 0}
         <div class="sugg" id="a-sugg"></div>
       </div>
       <div class="examples">Örnek: <button>tefrih</button><button>vehim</button><button>kâinat</button><button>lisan-ı hal</button><button>Bismillah her hayrın başıdır</button>
-        <div style="margin-top:6px;color:var(--faint)">Şapkasız yazabilirsiniz (kainat = kâinat). Ekli yazsanız da kökü bulunur (vehminin → vehim).</div>
+        <div style="margin-top:6px;color:var(--faint)">Şapkasız yazabilirsiniz (kainat = kâinat). Ekli yazsanız da kökü bulunur (vehminin → vehim). <button type="button" class="histbtn" id="a-histbtn">Arama geçmişi</button></div>
       </div>
     </div>
     <div class="card hidden" id="a-res">
@@ -347,12 +352,14 @@ function debounce2(f,ms){let h;return()=>{clearTimeout(h);h=setTimeout(f,ms);};}
 let O={res:[],shown:0,tgt:null,sort:'cnt'};
 function fillSec(){
   const b=+$('o-book').value;
+  $('o-ki').textContent=b<0?'içinde':'kitabının';
+  if(b<0){ $('o-sec').innerHTML='<option value="-1">yalnız tek bir kitapta</option>'; return fillRef(); }
   $('o-sec').innerHTML='<option value="-1">tamamında</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)} bölümünde</option>`).join('');
   fillRef();
 }
 function fillRef(){
   const b=+$('o-book').value, s=+$('o-sec').value, cur=$('o-ref').value;
-  $('o-ref').innerHTML = s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
+  $('o-ref').innerHTML = b<0 ? '<option value="all">başka hiçbir kitapta</option>' : s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
     : `<option value="all">külliyatın başka hiçbir yerinde</option><option value="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</option>`;
   if(s>=0 && cur==='book') $('o-ref').value='book';
   $('derbox').parentElement.classList.toggle('hidden',$('o-ref').value==='book');
@@ -361,6 +368,7 @@ function computeOzgu(){
   const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value;
   const der=$('o-der').checked, N=SECS.length;
   const tgt=new Uint8Array(N), inref=new Uint8Array(N);
+  if(b<0) return computeOzguAll(kind,der);
   if(s<0) BOOKS[b].sections.forEach(id=>tgt[id]=1); else tgt[s]=1;
   if(ref==='book') BOOKS[b].sections.forEach(id=>inref[id]=1);
   else SECS.forEach(x=>{ if(der||!BOOKS[x.b].derleme) inref[x.id]=1; });
@@ -378,7 +386,7 @@ function computeOzgu(){
   }
   if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
   else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
-  O.res=res; O.shown=0; O.tgt=tgt; O.whole=s<0; autosize();
+  O.res=res; O.shown=0; O.tgt=tgt; O.whole=s<0; O.all=false; autosize();
   const where=s<0?BOOKS[b].name:SECS[s].t;
   const other=ref==='book'?`${sfx(BOOKS[b].name,'in')} diğer bölümlerinde`:(s<0?'külliyatın diğer kitaplarında':'külliyatın başka hiçbir yerinde');
   $('o-count').textContent=fmt(res.length);
@@ -391,6 +399,32 @@ function computeOzgu(){
   }
   moreOzgu();
 }
+// "Tüm kitaplar": hesaba katılan kitaplardan yalnız birinde geçenler
+function computeOzguAll(kind,der){
+  const N=SECS.length, tgt=new Uint8Array(N);
+  SECS.forEach(x=>{ if(der||!BOOKS[x.b].derleme) tgt[x.id]=1; });
+  const fl=fold($('o-filter').value.trim()); if(fl) buildFold();
+  const res=[];
+  for(let i=0;i<TERMS.length;i++){
+    const nw=NW[i]; if(kind==='w'?nw!==0:nw<2) continue;
+    let bk=-1, tc=0, ok=true;
+    for(let p=POFF[i],e=POFF[i+1];p<e;p++){ const sd=PSID[p]; if(!tgt[sd]) continue; const xb=SECS[sd].b;
+      if(bk<0) bk=xb; else if(bk!==xb){ok=false;break;} tc+=PCNT[p]; }
+    if(!ok||bk<0) continue;
+    if(kind==='g' && tc<2 && TOT[i]<2) continue;
+    if(fl && FOLD[i].indexOf(fl)<0) continue;
+    res.push([i,tc,bk]);
+  }
+  if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
+  else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
+  O.res=res; O.shown=0; O.tgt=tgt; O.whole=true; O.all=true; autosize();
+  $('derbox').parentElement.classList.remove('hidden');
+  $('o-count').textContent=fmt(res.length);
+  $('o-text').innerHTML=`${kind==='w'?'kelime':'kelime grubu'} külliyatta <b>yalnız tek bir kitapta</b> geçiyor.`;
+  $('o-list').innerHTML='';
+  if(!res.length) $('o-list').innerHTML=`<div class="empty"><div class="big">—</div>Bu seçime uyan ${kind==='w'?'kelime':'kelime grubu'} bulunamadı.<br>${fl?'Arama kutusundaki süzgeci temizlemeyi deneyin.':''}</div>`;
+  moreOzgu();
+}
 function bookDist(i){ // [[kitap, geçiş], …] çoktan aza
   const m=new Map(); for(let p=POFF[i];p<POFF[i+1];p++){const b=SECS[PSID[p]].b;m.set(b,(m.get(b)||0)+PCNT[p]);}
   return [...m.entries()].sort((a,b)=>b[1]-a[1]);
@@ -400,7 +434,8 @@ function secList(i,tgt){const a=[];for(let p=POFF[i];p<POFF[i+1];p++) if(tgt[PSI
 function moreOzgu(){
   const end=Math.min(O.res.length,O.shown+300); let h='';
   for(let k=O.shown;k<end;k++){
-    const [i,c]=O.res[k]; const meta=[];
+    const [i,c,bk]=O.res[k]; const meta=[];
+    if(O.all) meta.push(`<span><b>${esc(BOOKS[bk].name)}</b></span>`);
     if(NW[i]===0){const f=formsOf(i); if(f.length>1) meta.push(`<span>${f.length} yazılış: ${esc(f.slice(0,8).join(', '))}${f.length>8?'…':''}</span>`);}
     if(O.whole) meta.push(`<span>${esc(secList(i,O.tgt).join(', '))}</span>`);
     let also='';
@@ -415,8 +450,8 @@ function moreOzgu(){
   const mb=$('o-morebtn'); if(mb) mb.onclick=moreOzgu;
 }
 function csvOzgu(){
-  const rows=[['Kelime','Geçiş','Yazılışlar','Bölümler']];
-  for(const [i,c] of O.res) rows.push([TERMS[i],c,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]);
+  const rows=[O.all?['Kelime','Geçiş','Kitap','Yazılışlar','Bölümler']:['Kelime','Geçiş','Yazılışlar','Bölümler']];
+  for(const [i,c,bk] of O.res) rows.push(O.all?[TERMS[i],c,BOOKS[bk].name,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]:[TERMS[i],c,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]);
   const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');
   let framed=true; try{framed=window.self!==window.top;}catch(e){}
   if(framed){
@@ -428,7 +463,7 @@ function csvOzgu(){
     return;
   }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  const s=+$('o-sec').value; a.download='ozgu-kelimeler-'+(s<0?BOOKS[+$('o-book').value].name:SECS[s].t).replace(/[^\wçğıöşüâîûÇĞİÖŞÜ-]+/g,'_')+'.csv'; a.click();
+  const s=+$('o-sec').value, bb=+$('o-book').value; a.download='ozgu-kelimeler-'+(bb<0?'tum-kitaplar':s<0?BOOKS[bb].name:SECS[s].t).replace(/[^\wçğıöşüâîûÇĞİÖŞÜ-]+/g,'_')+'.csv'; a.click();
 }
 
 // =================== BAĞLAM ===================
@@ -503,9 +538,26 @@ async function showContext(title,matcher,sids,inPanel){
 const termMatcher=i=>{const qs=qOf(i);return txt=>{let r=[];for(const q of qs) r=r.concat(findInBlock(txt,q));return r.sort((a,b)=>a[0]-b[0]);};};
 
 // =================== KELİME ARA ===================
-let SUG=[], SUGI=-1, SEARCH_TOKEN=0;
+let SUG=[], SUGI=-1, SEARCH_TOKEN=0, HISTMODE=false;
+// arama geçmişi (bu tarayıcıda saklanır, en yeni başta, en çok 100)
+const HKEY='nadide-gecmis', HMAX=100;
+function histGet(){ try{ const a=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function histAdd(s){ s=s.trim(); if(!s) return; const f=fold(s);
+  const a=[s,...histGet().filter(x=>fold(x)!==f)].slice(0,HMAX);
+  try{ localStorage.setItem(HKEY,JSON.stringify(a)); }catch(e){} }
+function showHist(){
+  const box=$('a-sugg'), h=histGet(); HISTMODE=true; SUG=h; SUGI=-1;
+  box.classList.add('hist');
+  box.innerHTML=h.length
+    ? `<div class="hh">Son aramalar · ${h.length} <button type="button" id="a-histclr">Geçmişi temizle</button></div>`+h.map((s,k)=>`<div class="hi" data-k="${k}"><b>${esc(s)}</b></div>`).join('')
+    : '<div class="hh">Henüz arama geçmişi yok</div>';
+  box.classList.add('on');
+  const c=$('a-histclr'); if(c) c.onmousedown=e=>{e.preventDefault(); try{localStorage.removeItem(HKEY);}catch(x){} showHist();};
+}
 function suggest(){
   const raw=$('a-q').value.trim(); const box=$('a-sugg');
+  HISTMODE=false; box.classList.remove('hist');
+  if(!raw){ SEARCH_TOKEN++; $('a-res').classList.add('hidden'); showHist(); return; }
   if(raw.length<2){box.classList.remove('on');return;}
   buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
   const out=[];
@@ -515,10 +567,12 @@ function suggest(){
   box.innerHTML=SUG.map((i,k)=>`<div data-k="${k}"><b>${esc(TERMS[i])}</b><span>${fmt(TOT[i])} kez</span></div>`).join('');
   box.classList.add('on');
 }
-function pickSug(k){ $('a-q').value=TERMS[SUG[k]]; $('a-sugg').classList.remove('on'); showTerm(SUG[k]); }
+function pickSug(k){
+  if(HISTMODE){ $('a-q').value=SUG[k]; return runSearch(); }
+  $('a-q').value=TERMS[SUG[k]]; $('a-sugg').classList.remove('on'); histAdd(TERMS[SUG[k]]); showTerm(SUG[k]); }
 function runSearch(){
-  const raw=$('a-q').value.trim(); $('a-sugg').classList.remove('on'); if(!raw) return;
-  SEARCH_TOKEN++; buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
+  const raw=$('a-q').value.trim(); $('a-sugg').classList.remove('on'); HISTMODE=false; if(!raw) return;
+  histAdd(raw); SEARCH_TOKEN++; buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
   let hit=-1;
   if(words===1){ for(let i=0;i<TERMS.length;i++) if(NW[i]===0&&FOLD[i]===q){hit=i;break;} if(hit<0&&FORM2ROOT.has(q)) hit=FORM2ROOT.get(q); }
   else if(words<=3){ for(let i=0;i<TERMS.length;i++) if(NW[i]===words&&FOLD[i]===q){hit=i;break;} }
@@ -584,7 +638,8 @@ function renderBooks(label,per,matcher){
 function setMode(m){ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $('m-ozgu').classList.toggle('hidden',m!=='ozgu'); $('m-ara').classList.toggle('hidden',m!=='ara'); if(m==='ara') setTimeout(()=>$('a-q').focus(),50); }
 const debounce=(f,ms)=>{let h;return()=>{clearTimeout(h);h=setTimeout(f,ms);};};
 function initUI(){
-  $('o-book').innerHTML=BOOKS.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
+  $('o-book').innerHTML='<option value="-1">Tüm kitaplar</option>'+BOOKS.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
+  $('o-book').value='0';
   fillSec();
   $('o-book').onchange=()=>{fillSec();computeOzgu();};
   $('o-sec').onchange=()=>{fillRef();computeOzgu();};
@@ -604,12 +659,14 @@ function initUI(){
     else if(e.key==='Enter'){ if(on&&SUGI>=0) pickSug(SUGI); else runSearch(); return; }
     else if(e.key==='Escape'){$('a-sugg').classList.remove('on');return;}
     else return;
-    [...$('a-sugg').children].forEach((d,k)=>d.classList.toggle('act',k===SUGI));
+    $('a-sugg').querySelectorAll('[data-k]').forEach(d=>{const on=+d.dataset.k===SUGI; d.classList.toggle('act',on); if(on) d.scrollIntoView({block:'nearest'});});
   };
+  q.onclick=()=>{ if(!q.value.trim()) showHist(); };
+  $('a-histbtn').onmousedown=e=>{ e.preventDefault(); q.focus(); setTimeout(showHist,120); };
   $('a-sugg').onmousedown=e=>{const d=e.target.closest('[data-k]');if(d){e.preventDefault();pickSug(+d.dataset.k);}};
   q.onblur=()=>setTimeout(()=>$('a-sugg').classList.remove('on'),100);
   $('a-go').onclick=runSearch;
-  document.querySelector('.examples').onclick=e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;runSearch();}};
+  document.querySelector('.examples').onclick=e=>{const b=e.target.closest('button');if(b&&b.id!=='a-histbtn'){q.value=b.textContent;runSearch();}};
   $('a-text').onclick=e=>{const b=e.target.closest('[data-t]');if(b){q.value=TERMS[+b.dataset.t];showTerm(+b.dataset.t);}};
   $('ctx-x').onclick=closeCtx; $('scrim').onclick=closeCtx;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCtx();});
