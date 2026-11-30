@@ -202,18 +202,15 @@ dialog li{margin:6px 0}
       <div class="sentence">
         <span class="pick"><select id="o-book" aria-label="Kitap"></select></span>
         <span id="o-ki">kitabının</span>
-        <span class="pick"><select id="o-sec" aria-label="Bölüm"></select></span>
-        geçen, ama
-        <span class="pick"><select id="o-ref" aria-label="Karşılaştırma"></select></span>
-        geçmeyen
+        <span class="pick o-one"><select id="o-sec" aria-label="Bölüm"></select></span>
+        <span class="o-one">geçen, ama</span>
+        <span class="pick o-one"><select id="o-ref" aria-label="Karşılaştırma"></select></span>
+        <span class="o-one">geçmeyen</span>
+        <span class="o-all hidden">yalnız tek bir kitapta geçen</span>
         <span class="pick"><select id="o-kind" aria-label="Tür">
           <option value="w">kelimeler</option>
           <option value="g">kelime grupları</option>
         </select></span>
-      </div>
-      <div class="sub">
-        <label class="switch" id="derbox"><input type="checkbox" id="o-der"><i></i> Derleme kitapları da hesaba katılsın</label>
-        <span class="info" tabindex="0" data-tip="Tarihçe-i Hayat, Sikke-i Tasdik-i Gaybî, Asâ-yı Musa ve Küçük Kitaplar (Gençlik Rehberi vb.) büyük ölçüde diğer kitaplardan alınmış metinlerdir. Hesaba katılırlarsa, örneğin Birinci Söz Gençlik Rehberi’nde de geçtiği için ona özgü kelime çıkmaz.">i</span>
       </div>
     </div>
 
@@ -362,6 +359,8 @@ let O={res:[],shown:0,tgt:null,sort:'cnt'};
 function fillSec(){
   const b=+$('o-book').value;
   $('o-ki').textContent=b<0?'içinde':'kitabının';
+  document.querySelectorAll('.o-one').forEach(e=>e.classList.toggle('hidden',b<0));
+  document.querySelectorAll('.o-all').forEach(e=>e.classList.toggle('hidden',b>=0));
   if(b<0){ $('o-sec').innerHTML='<option value="-1">yalnız tek bir kitapta</option>'; return fillRef(); }
   $('o-sec').innerHTML='<option value="-1">tamamında</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)} bölümünde</option>`).join('');
   fillRef();
@@ -371,11 +370,10 @@ function fillRef(){
   $('o-ref').innerHTML = b<0 ? '<option value="all">başka hiçbir kitapta</option>' : s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
     : `<option value="all">külliyatın başka hiçbir yerinde</option><option value="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</option>`;
   if(s>=0 && cur==='book') $('o-ref').value='book';
-  $('derbox').parentElement.classList.toggle('hidden',$('o-ref').value==='book');
 }
 function computeOzgu(){
   const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value;
-  const der=$('o-der').checked, N=SECS.length;
+  const der=true, N=SECS.length; // derleme kitaplar her zaman hesaba katılır
   if(kind==='g'&&!GROUPS_READY){ autosize(); O.res=[]; $('o-count').textContent='…'; $('o-text').textContent='Kelime grupları yükleniyor, birkaç saniye sürer…'; $('o-list').innerHTML='<div class="spin"></div>'; $('o-more').innerHTML=''; return; }
   const tgt=new Uint8Array(N), inref=new Uint8Array(N);
   if(b<0) return computeOzguAll(kind,der);
@@ -404,7 +402,7 @@ function computeOzgu(){
   $('o-list').innerHTML='';
   if(!res.length){
     const hint = fl ? 'Arama kutusundaki süzgeci temizlemeyi deneyin.'
-      : (s>=0&&ref==='all' ? `Karşılaştırmayı “${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde” olarak değiştirmeyi deneyin.` : (der?'“Derleme kitapları” seçeneğini kapatmayı deneyin.':''));
+      : (s>=0&&ref==='all' ? `Karşılaştırmayı “${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde” olarak değiştirmeyi deneyin.` : '');
     $('o-list').innerHTML=`<div class="empty"><div class="big">—</div>Bu seçime uyan ${kind==='w'?'kelime':'kelime grubu'} bulunamadı.<br>${hint}</div>`;
   }
   moreOzgu();
@@ -428,7 +426,6 @@ function computeOzguAll(kind,der){
   if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
   else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
   O.res=res; O.shown=0; O.tgt=tgt; O.whole=true; O.all=true; autosize();
-  $('derbox').parentElement.classList.remove('hidden');
   $('o-count').textContent=fmt(res.length);
   $('o-text').innerHTML=`${kind==='w'?'kelime':'kelime grubu'} külliyatta <b>yalnız tek bir kitapta</b> geçiyor.`;
   $('o-list').innerHTML='';
@@ -654,8 +651,7 @@ function initUI(){
   $('o-book').onchange=()=>{fillSec();computeOzgu();};
   $('o-sec').onchange=()=>{fillRef();computeOzgu();};
   $('o-ref').onchange=()=>{fillRef();computeOzgu();};
-  $('o-kind').onchange=computeOzgu; $('o-der').onchange=computeOzgu;
-  $('o-filter').oninput=debounce(computeOzgu,250);
+  $('o-kind').onchange=computeOzgu;  $('o-filter').oninput=debounce(computeOzgu,250);
   $('o-sort').onclick=()=>{O.sort=O.sort==='cnt'?'alpha':'cnt';$('o-sort').textContent=O.sort==='cnt'?'Sıklığa göre':'Alfabetik';computeOzgu();};
   $('o-csv').onclick=csvOzgu;
   $('o-list').onclick=e=>{const it=e.target.closest('.item');if(!it)return;const i=+it.dataset.i;const sids=[];for(let p=POFF[i];p<POFF[i+1];p++) if(O.tgt[PSID[p]]) sids.push(PSID[p]);openWord(i,sids);};
