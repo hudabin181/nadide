@@ -3,289 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nâdide</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20role%3D%22img%22%20aria-label%3D%22N%C3%A2dide%20m%C3%BChr%C3%BC%3A%20kandil%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%231f4a3c%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2254.5%22%20fill%3D%22none%22%20stroke%3D%22%23c9a457%22%20stroke-width%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2249.5%22%20fill%3D%22none%22%20stroke%3D%22%23c9a457%22%20stroke-width%3D%22.9%22%20stroke-dasharray%3D%221.6%202.4%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23c9a457%22%20stroke-width%3D%22.8%22%2F%3E%3Cg%20stroke%3D%22%23c9a457%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.75%22%3E%3Cline%20x1%3D%2260%22%20y1%3D%2226%22%20x2%3D%2260%22%20y2%3D%2221%22%2F%3E%3Cline%20x1%3D%2247%22%20y1%3D%2230.5%22%20x2%3D%2243.5%22%20y2%3D%2227%22%2F%3E%3Cline%20x1%3D%2273%22%20y1%3D%2230.5%22%20x2%3D%2276.5%22%20y2%3D%2227%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2242%22%20x2%3D%2235%22%20y2%3D%2240.5%22%2F%3E%3Cline%20x1%3D%2280%22%20y1%3D%2242%22%20x2%3D%2285%22%20y2%3D%2240.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M60%2029%20C66.5%2038%2069.5%2044%2069.5%2049%20A9.5%209.5%200%200%201%2050.5%2049%20C50.5%2044%2053.5%2038%2060%2029%20Z%22%20fill%3D%22%23c9a457%22%2F%3E%3Cpath%20d%3D%22M60%2039%20C63.2%2044%2064.6%2047%2064.6%2050%20A4.6%204.6%200%200%201%2055.4%2050%20C55.4%2047%2056.8%2044%2060%2039%20Z%22%20fill%3D%22%23f6efdf%22%2F%3E%3Crect%20x%3D%2258.9%22%20y%3D%2257.5%22%20width%3D%222.2%22%20height%3D%223%22%20fill%3D%22%23f6efdf%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2260%22%20width%3D%2250%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23c9a457%22%2F%3E%3Cpath%20d%3D%22M39%2063.2%20H81%20C79%2072%2071%2077.5%2060%2077.5%20C49%2077.5%2041%2072%2039%2063.2%20Z%22%20fill%3D%22%23c9a457%22%2F%3E%3Cpath%20d%3D%22M44%2066%20H76%22%20stroke%3D%22%231f4a3c%22%20stroke-width%3D%22.9%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M56.5%2077.3%20H63.5%20L62%2084%20H58%20Z%22%20fill%3D%22%23c9a457%22%2F%3E%3Cpath%20d%3D%22M47%2089.5%20C50%2085.5%2070%2085.5%2073%2089.5%20Z%22%20fill%3D%22%23c9a457%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#173a2f">
+<meta name="description" content="Nâdide — Risale-i Nur Lügatı: yalnız bir kitapta ya da bölümde geçen kelimeler, kelimelerin geçtiği yerler ve yanındaki kelimeler.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nâdide">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f0e6; --panel:#fffdf8; --ink:#1d2621; --muted:#6e695d; --faint:#9a9384; --line:#e7dfcd;
-  --accent:#1f5a48; --accent-ink:#fff; --accent-soft:#e6efe9; --gold:#a8843a; --gold-soft:#f3ead5;
-  --hl:rgba(201,160,70,.32); --shadow:0 1px 2px rgba(40,30,10,.05),0 8px 28px rgba(40,30,10,.07);
+  --bg:#f3eee3; --paper:#fbf8f1; --panel:#fffdf8; --ink:#1b231f; --muted:#6a6455; --faint:#9b9483; --line:#e6ddc8; --line2:#efe8d8;
+  --accent:#1f4a3c; --accent-2:#2b6753; --accent-ink:#fff; --accent-soft:#e7efe9; --gold:#a5823a; --gold-2:#c9a457; --gold-soft:#f4ecd8;
+  --side:#163a2e; --side-2:#1d4a3b; --side-ink:#efe6cf; --side-muted:#a9b9a8;
+  --hl:rgba(201,160,70,.34); --hl2:rgba(43,103,83,.20);
+  --shadow:0 1px 2px rgba(40,30,10,.05),0 10px 30px rgba(40,30,10,.07);
+  --shadow-lg:0 2px 6px rgba(40,30,10,.08),0 22px 48px rgba(40,30,10,.12);
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:Inter,"Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#121613; --panel:#1a1f1b; --ink:#ece6d6; --muted:#a59f8f; --faint:#7c776a; --line:#2c332e;
-    --accent:#7ccbb0; --accent-ink:#0f1a15; --accent-soft:#22302a; --gold:#d8b56c; --gold-soft:#2c2719;
-    --hl:rgba(216,181,108,.28); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35); color-scheme:dark;}
+  :root:not([data-theme="light"]){--bg:#0e1311; --paper:#121815; --panel:#161d19; --ink:#ece4d0; --muted:#a8a08e; --faint:#7d776a; --line:#28302b; --line2:#202823;
+    --accent:#86cdb2; --accent-2:#6cb79b; --accent-ink:#0c1712; --accent-soft:#1d2b25; --gold:#d6b46b; --gold-2:#d6b46b; --gold-soft:#272314;
+    --side:#0b1a15; --side-2:#10251e; --side-ink:#ece2c8; --side-muted:#8fa395;
+    --hl:rgba(214,180,107,.30); --hl2:rgba(134,205,178,.20);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 2px 6px rgba(0,0,0,.35),0 22px 48px rgba(0,0,0,.45); color-scheme:dark;}
 }
-:root[data-theme="dark"]{--bg:#121613; --panel:#1a1f1b; --ink:#ece6d6; --muted:#a59f8f; --faint:#7c776a; --line:#2c332e;
-  --accent:#7ccbb0; --accent-ink:#0f1a15; --accent-soft:#22302a; --gold:#d8b56c; --gold-soft:#2c2719;
-  --hl:rgba(216,181,108,.28); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35); color-scheme:dark;}
+:root[data-theme="dark"]{--bg:#0e1311; --paper:#121815; --panel:#161d19; --ink:#ece4d0; --muted:#a8a08e; --faint:#7d776a; --line:#28302b; --line2:#202823;
+  --accent:#86cdb2; --accent-2:#6cb79b; --accent-ink:#0c1712; --accent-soft:#1d2b25; --gold:#d6b46b; --gold-2:#d6b46b; --gold-soft:#272314;
+  --side:#0b1a15; --side-2:#10251e; --side-ink:#ece2c8; --side-muted:#8fa395;
+  --hl:rgba(214,180,107,.30); --hl2:rgba(134,205,178,.20);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 2px 6px rgba(0,0,0,.35),0 22px 48px rgba(0,0,0,.45); color-scheme:dark;}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(201,164,87,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(31,74,60,.07),transparent 60%);background-attachment:fixed}
 button{font:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+.serif{font-family:var(--serif)}
 
-/* ---- başlık ---- */
-.hero{padding:44px 0 26px;text-align:center}
-.seal{display:block;width:84px;height:84px;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(31,74,60,.22))}
-.tagline{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin:0 0 14px}
-.hero h1{font:600 52px/1.05 var(--serif);margin:14px 0 6px;letter-spacing:.02em}
-.hero p{margin:0 auto;color:var(--muted);max-width:560px}
-.stats{margin-top:10px;font-size:12.5px;color:var(--faint)}
+/* ---------- iskelet ---------- */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,var(--side-2),var(--side) 60%);color:var(--side-ink);
+  padding:22px 16px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:inset -1px 0 0 rgba(201,164,87,.25)}
+.side::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,87,.18);border-radius:14px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;margin-bottom:6px;border-bottom:1px solid rgba(201,164,87,.22)}
+.brand svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.brand b{display:block;font:600 30px/1 var(--serif);letter-spacing:.02em;color:#f3ead2}
+.brand span{display:block;font-size:10px;letter-spacing:.15em;white-space:nowrap;text-transform:uppercase;color:var(--gold-2);margin-top:6px;font-weight:600}
+.nlabel{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--side-muted);margin:16px 12px 6px;font-weight:600}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--side-ink);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-size:14.5px;position:relative;opacity:.86}
+.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{background:rgba(255,255,255,.06);opacity:1}
+.nav.on{background:linear-gradient(90deg,rgba(201,164,87,.20),rgba(201,164,87,.06));opacity:1;color:#fff}
+.nav.on::before{content:"";position:absolute;left:-4px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--gold-2)}
+.nav small{display:block;font-size:11.5px;color:var(--side-muted);margin-top:1px}
+.nav .badge{margin-left:auto;background:var(--gold-2);color:#1b231f;font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px}
+.side .grow{flex:1}
+.side .stats{font-size:11.5px;color:var(--side-muted);padding:12px 12px 0;line-height:1.6;border-top:1px solid rgba(201,164,87,.18);margin-top:8px}
 
-.modes{display:flex;justify-content:center;margin:22px 0 4px}
-.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
-.seg button{border:0;background:none;padding:10px 22px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:500;transition:.15s}
-.seg button.on{background:var(--accent);color:var(--accent-ink)}
-.seg button:not(.on):hover{color:var(--ink)}
+.main{min-width:0;padding:0 max(28px,env(safe-area-inset-right,0px)) 60px max(28px,env(safe-area-inset-left,0px))}
+.top{position:sticky;top:0;z-index:6;padding:18px 0 14px;background:linear-gradient(var(--bg) 78%,transparent);display:flex;align-items:center;gap:20px}
+.top h1{font:600 30px/1.1 var(--serif);margin:0;white-space:nowrap}
+.top .mbrand{display:none}
+.inner{max-width:1040px;margin:0 auto}
 
-/* ---- kart ---- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 28px;margin:18px 0}
-.lead{font-size:13px;color:var(--muted);margin:0 0 14px}
+/* arama kutusu */
+.searchbox{position:relative;flex:1;max-width:560px;margin-left:auto}
+.searchbox svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round}
+.searchbox input{width:100%;font:500 15.5px var(--sans);padding:13px 42px 13px 44px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);outline:none;box-shadow:var(--shadow)}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox input:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(201,164,87,.18)}
+.searchbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--bg);width:28px;height:28px;border-radius:50%;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:8;display:none}
+.sugg.on{display:block}
+.sugg.hist{max-height:min(60vh,460px);overflow-y:auto}
+.sugg div{padding:10px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sugg div b{font:600 19px var(--serif)}
+.sugg div span{font-size:12px;color:var(--faint)}
+.sugg div.act,.sugg div:hover{background:var(--accent-soft)}
+.sugg div.hh,.sugg div.hh:hover{cursor:default;background:none;padding:12px 18px 4px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.sugg div.hh button{border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;padding:0;text-transform:none;letter-spacing:0;font-size:12px}
+.sugg div.hi b{font-weight:500}
+.sugg .tip{font-size:12px;color:var(--faint);padding:8px 18px 10px;border-top:1px solid var(--line2);cursor:default;display:block}
+.sugg .tip:hover{background:none}
+
+/* ---------- kart & tipografi ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 30px;margin:0 0 20px;position:relative}
+.card.orn::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:.55}
+.lead{font-size:13px;color:var(--muted);margin:0 0 12px}
+.eyebrow{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 6px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--gold-2);margin:22px 0 14px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.divider i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold-2)}
+h3.sec{font:600 24px/1.2 var(--serif);margin:0 0 4px}
+.ghost{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--muted);transition:.12s}
+.ghost:hover{color:var(--ink);border-color:var(--gold-2)}
+.ghost.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:500}
+.btn:hover{filter:brightness(1.08)}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:500}
+.seg button.on{background:var(--panel);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.empty{text-align:center;padding:38px 10px;color:var(--muted)}
+.empty .em{font:600 32px var(--serif);color:var(--gold-2);margin-bottom:6px}
+.spin{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--gold-2);border-radius:50%;animation:sp 1s linear infinite;margin:22px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+mark.n{background:var(--hl2)}
+.chip{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
 
 /* cümle kurucu */
-.sentence{font:500 25px/2.15 var(--serif);color:var(--ink)}
+.sentence{font:500 25px/2.1 var(--serif);color:var(--ink)}
 .sentence .pick{position:relative;display:inline-block}
 .sentence select{appearance:none;-webkit-appearance:none;font:600 25px var(--serif);color:var(--accent);background:var(--accent-soft);
-  border:0;border-radius:10px;padding:0 34px 0 12px;margin:0 2px;cursor:pointer;max-width:100%;line-height:1.5}
+  border:1px solid transparent;border-radius:10px;padding:0 34px 0 12px;margin:0 2px;cursor:pointer;max-width:100%;line-height:1.5}
+.sentence select:hover{border-color:var(--gold-2)}
 .sentence .pick::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.sentence select:focus{outline:2px solid var(--gold);outline-offset:2px}
-.sub{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
-.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
-.switch input{display:none}
-.switch i{width:36px;height:20px;border-radius:20px;background:var(--line);position:relative;transition:.15s;flex:none}
-.switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.switch input:checked+i{background:var(--accent)}
-.switch input:checked+i::after{left:18px}
-.info{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--faint);color:var(--faint);font-size:11px;cursor:help;position:relative}
-.info:hover::after,.info:focus::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);width:280px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:10px;z-index:5;text-align:left}
+.sentence select:focus{outline:2px solid var(--gold-2);outline-offset:2px}
 
 /* sonuç başlığı */
-.reshead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;margin-bottom:14px}
-.big{font:600 44px/1 var(--serif);color:var(--accent)}
-.restext{flex:1;min-width:220px;color:var(--muted)}
+.reshead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:16px}
+.big{font:600 46px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
+.restext{flex:1;min-width:220px;color:var(--muted);font-size:15.5px}
 .restext b{color:var(--ink);font-weight:600}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.reshead{align-items:center}
-.reshead .restext{font-size:16px}
-.reshead .tools{flex-basis:100%}
-.reshead .tools .input{flex:1;min-width:140px}
-.input{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:none}
-.input:focus{border-color:var(--accent)}
-.ghost{border:1px solid var(--line);background:var(--panel);padding:8px 13px;border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--muted)}
-.ghost:hover{color:var(--ink);border-color:var(--faint)}
-.ghost.on{color:var(--accent);border-color:var(--accent)}
 
 /* liste */
 .list{border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;padding:13px 6px;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline;border-radius:8px;transition:background .1s}
+.item{display:grid;grid-template-columns:40px 1fr auto 34px;gap:2px 14px;padding:13px 6px;border-bottom:1px solid var(--line2);cursor:pointer;align-items:baseline;border-radius:10px;transition:background .1s}
 .item:hover{background:var(--accent-soft)}
-.item .no{color:var(--faint);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
-.item .w{font:600 21px/1.25 var(--serif)}
-.item .cnt{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.item .meta{grid-column:2/4;font-size:12.5px;color:var(--faint);line-height:1.45}
+.item .no{color:var(--faint);font-size:12px;text-align:right}
+.item .w{font:600 22px/1.25 var(--serif)}
+.item .cnt{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.item .meta{grid-column:2/4;font-size:12.5px;color:var(--faint);line-height:1.5}
 .item .meta span+span::before{content:" · "}
-.item .also{grid-column:2/4;font-size:12.5px;color:var(--muted);background:var(--gold-soft);border-radius:8px;padding:4px 10px;margin-top:4px;justify-self:start}
+.item .meta b{color:var(--gold);font-weight:600}
+.item .also{grid-column:2/4;font-size:12.5px;color:var(--muted);background:var(--gold-soft);border-radius:8px;padding:4px 10px;margin-top:5px;justify-self:start}
 .item .also b{color:var(--ink)} .item .also em{font-style:normal;color:var(--gold)}
-.dist{margin:14px 0 4px}
-.dist .lead{margin:0 0 6px}
-.drow{display:grid;grid-template-columns:1fr auto minmax(60px,26%);gap:12px;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px}
-.drow:hover{background:var(--accent-soft)}
-.drow.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
-.drow .num{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.drow .num em{font-style:normal;color:var(--gold);margin-left:4px}
-.chip{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.star{border:0;background:none;cursor:pointer;color:var(--faint);font-size:19px;line-height:1;padding:2px 4px;border-radius:8px;align-self:center}
+.star:hover{color:var(--gold)}
+.star.on{color:var(--gold-2)}
 .more{text-align:center;margin-top:16px}
-.empty{text-align:center;padding:36px 10px;color:var(--muted)}
-.empty .big{font-size:30px;color:var(--faint);margin-bottom:8px}
 
-/* arama */
-.searchbox{position:relative}
-.searchbox input{width:100%;font:500 22px var(--serif);padding:16px 54px 16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);outline:none}
-.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.searchbox .go{position:absolute;right:8px;top:8px;bottom:8px;width:44px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:18px}
-.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:4;display:none}
-.sugg.on{display:block}
-.sugg div{padding:10px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
-.sugg div b{font:600 18px var(--serif)}
-.sugg div span{font-size:12px;color:var(--faint)}
-.sugg div.act,.sugg div:hover{background:var(--accent-soft)}
-#o-count{font-variant-numeric:lining-nums}
-.sugg.hist{max-height:min(60vh,440px);overflow-y:auto}
-.sugg div.hh,.sugg div.hh:hover{cursor:default;background:none;padding:10px 18px 4px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.sugg div.hh button{border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;padding:0;text-transform:none;letter-spacing:0;font-size:12px}
-.sugg div.hi b{font:500 17px var(--serif)}
-.histbtn{border:0;background:none;color:var(--gold);cursor:pointer;font:inherit;font-size:13px;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
-.examples{margin-top:12px;font-size:13px;color:var(--muted)}
-.examples button{border:0;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:3px 11px;margin:3px 2px;cursor:pointer;font-size:13px}
-.wordhead h2{font:600 40px/1.1 var(--serif);margin:0}
-.wordhead .restext{margin-top:6px}
-.forms{margin-top:12px}
-.books .bk{display:grid;grid-template-columns:1fr 110px minmax(80px,30%);gap:14px;align-items:center;padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
-.books .bk:hover{background:var(--accent-soft)}
-.books .bk .nm{font-weight:500}
-.books .bk .nm::before{content:"›";display:inline-block;width:16px;color:var(--faint);transition:transform .15s}
-.books .bk.open .nm::before{transform:rotate(90deg)}
-.books .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13.5px}
-.bar{height:6px;border-radius:6px;background:var(--accent);opacity:.75}
-.books .secs{display:none;padding:2px 0 8px}
-.books .secs.on{display:block}
-.books .sc{display:grid;grid-template-columns:1fr 110px minmax(80px,30%);gap:14px;align-items:center;padding:7px 6px 7px 28px;font-size:14px;cursor:pointer;border-radius:8px;color:var(--muted)}
-.books .sc:hover{background:var(--accent-soft);color:var(--ink)}
-.books .sc .bar{opacity:.3}
-
-/* bağlam çekmecesi */
-.scrim{position:fixed;inset:0;background:rgba(10,14,12,.35);opacity:0;pointer-events:none;transition:.2s;z-index:9}
-.scrim.on{opacity:1;pointer-events:auto}
-#ctx{position:fixed;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--panel);box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:10}
-#ctx.on{transform:none}
-#ctx .hd{padding:22px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
-#ctx .hd h2{margin:0;flex:1;font:600 30px/1.1 var(--serif)}
-#ctx .hd .restext{font-size:13px;margin-top:4px}
-#ctx .bd{overflow:auto;padding:6px 26px 40px}
-.x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--muted);flex:none}
-.src{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+/* yerler (kitap > bölüm > cümle) */
+.places{border-top:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(70px,28%);gap:14px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:10px}
+.bk:hover{background:var(--accent-soft)}
+.bk .nm{font:600 19px var(--serif)}
+.bk .nm::before{content:"›";display:inline-block;width:18px;color:var(--gold-2);transition:transform .15s;font-family:var(--sans)}
+.bk.open .nm::before{transform:rotate(90deg)}
+.num{text-align:right;font-variant-numeric:tabular-nums lining-nums;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.num em{font-style:normal;color:var(--gold);margin-left:4px}
+.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.8}
+.secs{padding:2px 0 10px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(70px,28%);gap:14px;align-items:center;padding:8px 8px 8px 34px;font-size:14px;cursor:pointer;border-radius:10px;color:var(--muted)}
+.sc:hover,.sc.open{background:var(--accent-soft);color:var(--ink)}
+.sc .bar{opacity:.35}
+.pas{margin:4px 0 12px 34px;padding:6px 0 4px 18px;border-left:2px solid var(--gold-soft)}
+.pas .acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.src{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
 .ex{font:500 19px/1.7 var(--serif);margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line)}
-mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.lnk{border:0;background:none;color:var(--accent);cursor:pointer;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* kelime sayfası */
+.back{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13.5px;padding:4px 0;margin:0 0 10px;display:inline-flex;gap:6px;align-items:center}
+.back:hover{color:var(--ink)}
+.whead{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.whead h2{font:600 54px/1 var(--serif);margin:0;letter-spacing:.01em}
+.whead .wsub{color:var(--muted);margin-top:10px}
+.whead .wsub b{color:var(--ink)}
+.whead .grow{flex:1;min-width:200px}
+.starbtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--muted);display:inline-flex;gap:8px;align-items:center;font-size:13.5px}
+.starbtn:hover{border-color:var(--gold-2);color:var(--ink)}
+.starbtn.on{background:var(--gold-soft);border-color:var(--gold-2);color:var(--gold)}
+.badgeN{display:inline-flex;gap:8px;align-items:center;background:linear-gradient(90deg,var(--gold-soft),transparent);border-left:3px solid var(--gold-2);padding:7px 14px;border-radius:6px;margin:16px 0 0;font-size:14px;color:var(--ink)}
+.badgeN b{font-family:var(--serif);font-size:17px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--gold-2)}
+.tabs button span{font-size:11px;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:1px 7px;margin-left:6px}
+
+/* yanındaki kelimeler */
+.kctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 0 6px;font-size:13.5px;color:var(--muted)}
+.kctl label{display:inline-flex;gap:8px;align-items:center}
+.kctl select{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+.kctl .chk input{accent-color:var(--accent)}
+.ksum{font-size:15px;color:var(--muted);margin:10px 0 12px}
+.ksum b{color:var(--ink)}
+.krow{display:grid;grid-template-columns:34px minmax(0,1fr) 92px 70px minmax(60px,26%);gap:12px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line2);border-radius:10px;cursor:pointer}
+.krow:hover,.krow.open{background:var(--accent-soft)}
+.krow .no{color:var(--faint);font-size:12px;text-align:right}
+.krow .w{font:600 20px/1.2 var(--serif)}
+.krow .w button{font-size:12px}
+.krow .pc{color:var(--gold);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.khead{display:grid;grid-template-columns:34px minmax(0,1fr) 92px 70px minmax(60px,26%);gap:12px;padding:4px 8px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.khead .r{text-align:right}
+
+/* kitap rafı */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:26px 22px;padding:26px 22px 30px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(201,164,87,.10),rgba(201,164,87,.03));border:1px solid var(--line)}
+.cover{position:relative;aspect-ratio:3/4.2;border:0;border-radius:3px 9px 9px 3px;cursor:pointer;padding:0;color:#ecd9a6;text-align:center;
+  background:radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.10),transparent 55%),linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 7px 0 0 rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.25),0 14px 22px -8px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s}
+.cover:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 6px 0 0 rgba(0,0,0,.22),0 4px 6px rgba(0,0,0,.25),0 24px 30px -10px rgba(0,0,0,.5)}
+.cover::before{content:"";position:absolute;inset:9px 9px 9px 15px;border:1px solid rgba(214,180,107,.75);outline:1px solid rgba(214,180,107,.35);outline-offset:3px;border-radius:2px}
+.cover::after{content:"";position:absolute;left:50%;top:22%;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);border:1px solid rgba(214,180,107,.7)}
+.cover .ct{position:absolute;left:18px;right:12px;top:40%;font:600 19px/1.12 var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.4);letter-spacing:.01em}
+.cover .cs{position:absolute;left:18px;right:12px;bottom:18%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(236,217,166,.75)}
+.shelfrow{grid-column:1/-1;height:10px;margin:-14px -22px 0;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent);border-top:1px solid var(--line)}
+
+/* künye & tablo */
+.crumb{font-size:13px;color:var(--muted);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb button{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font-size:13px}
+.crumb i{font-style:normal;color:var(--faint)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:600 34px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.topw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px}
+.tw{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer}
+.tw:hover{background:var(--accent-soft)}
+.tw .no{font-size:11px;color:var(--faint);text-align:right}
+.tw .w{font:600 18px var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw .n{font-size:12px;color:var(--muted)}
+.tw .b{grid-column:2/4;height:3px;border-radius:3px;background:var(--gold-2);opacity:.55}
+.trow{display:grid;grid-template-columns:40px minmax(0,1fr) 110px 110px;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:10px}
+.trow:hover{background:var(--accent-soft)}
+.trow .t{font:600 19px var(--serif)}
+.trow .no{font-size:12px;color:var(--faint);text-align:right}
+.thead{display:grid;grid-template-columns:40px minmax(0,1fr) 110px 110px;gap:12px;padding:4px 8px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.thead .r{text-align:right}
+.bookhead{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.bookhead .cover{width:118px;flex:none;cursor:default}
+.bookhead .cover:hover{transform:none}
+
+/* defterim */
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.folder{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 16px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.15s;position:relative;overflow:hidden}
+.folder::before{content:"";position:absolute;left:0;top:0;width:54px;height:6px;border-radius:0 0 8px 0;background:var(--gold-2);opacity:.8}
+.folder:hover{border-color:var(--gold-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+.folder svg{width:30px;height:30px;stroke:var(--gold);fill:var(--gold-soft);stroke-width:1.4}
+.folder b{font:600 20px/1.15 var(--serif)}
+.folder span{font-size:12.5px;color:var(--muted)}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:4px 14px;align-items:baseline;padding:12px 8px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:10px}
+.drow:hover{background:var(--accent-soft)}
+.drow .w{font:600 21px var(--serif)}
+.drow .loc{grid-column:1/3;font-size:12.5px;color:var(--muted);line-height:1.5}
+.drow .loc b{color:var(--gold);font-weight:600}
+.drow .n{font-size:12.5px;color:var(--muted)}
+.drow .x{border:0;background:none;color:var(--faint);cursor:pointer;font-size:18px;align-self:center}
+.drow .x:hover{color:#b2483c}
 
 /* yükleme */
-#loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;transition:opacity .3s}
+#loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:30;transition:opacity .35s}
 #loader.done{opacity:0;pointer-events:none}
 #loader .c{text-align:center}
-#loader h1{font:600 40px var(--serif);margin:12px 0 6px}
-#loader .seal{width:72px;height:72px}
-#loader p{color:var(--muted);margin:0}
-.spin{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto 0}
-@keyframes sp{to{transform:rotate(360deg)}}
+#loader h1{font:600 46px var(--serif);margin:14px 0 4px}
+#loader .tg{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+#loader svg{width:82px;height:82px;filter:drop-shadow(0 8px 18px rgba(31,74,60,.3))}
+#loader p{color:var(--muted);margin:14px 0 0}
 
-footer{text-align:center;color:var(--faint);font-size:12.5px;padding:10px 0 40px}
-footer button{border:0;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;font-size:12.5px}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);max-width:620px;padding:28px 30px;box-shadow:var(--shadow)}
-dialog::backdrop{background:rgba(10,14,12,.4)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);max-width:620px;width:calc(100% - 32px);padding:28px 30px;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(10,14,12,.45)}
 dialog h3{font:600 28px var(--serif);margin:0 0 10px}
-dialog li{margin:6px 0}
-.hidden{display:none!important}
+dialog li{margin:7px 0}
 
-@media (max-width:640px){
-  .hero{padding:30px 0 14px}.hero h1{font-size:40px}.seal{width:68px;height:68px}
+/* mobil alt menü */
+.tabbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:0 max(16px,env(safe-area-inset-right,0px)) calc(86px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .top{flex-wrap:wrap;gap:10px;padding:12px 0 10px;top:0}
+  .top .mbrand{display:flex;align-items:center;gap:10px}
+  .top .mbrand svg{width:34px;height:34px}
+  .top .mbrand b{font:600 24px var(--serif)}
+  .top h1{display:none}
+  .searchbox{max-width:none;flex-basis:100%;margin:0}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--side);
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -1px 0 rgba(201,164,87,.3)}
+  .tabbar button{border:0;background:none;color:var(--side-muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 2px;border-radius:10px;cursor:pointer;position:relative}
+  .tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{color:var(--gold-2)}
+  .tabbar .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--gold-2);color:#1b231f;font-size:10px;border-radius:999px;padding:0 6px}
   .card{padding:20px 18px;border-radius:14px}
   .sentence,.sentence select{font-size:21px}
-  .seg button{padding:9px 16px}
-  .item{grid-template-columns:30px 1fr auto}
-  .books .bk,.books .sc{grid-template-columns:1fr 56px 60px}
+  .item{grid-template-columns:28px 1fr auto 30px}
+  .bk,.sc{grid-template-columns:minmax(0,1fr) 84px 54px}
+  .sc{padding-left:22px}.pas{margin-left:10px}
+  .whead h2{font-size:42px}
+  .krow,.khead{grid-template-columns:26px minmax(0,1fr) 62px 52px}
+  .krow .bar,.khead .bc{display:none}
+  .trow,.thead{grid-template-columns:28px minmax(0,1fr) 74px 74px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 14px;padding:18px 14px}
+  .cover .ct{font-size:16px}
 }
 </style>
 </head>
 <body>
-<div id="loader"><div class="c"><svg class="seal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Nâdide mührü: kandil"><circle cx="60" cy="60" r="58" fill="#1f4a3c"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="#c9a457" stroke-width="2.2"/><circle cx="60" cy="60" r="49.5" fill="none" stroke="#c9a457" stroke-width=".9" stroke-dasharray="1.6 2.4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c9a457" stroke-width=".8"/><g stroke="#c9a457" stroke-width="1.6" stroke-linecap="round" opacity=".75"><line x1="60" y1="26" x2="60" y2="21"/><line x1="47" y1="30.5" x2="43.5" y2="27"/><line x1="73" y1="30.5" x2="76.5" y2="27"/><line x1="40" y1="42" x2="35" y2="40.5"/><line x1="80" y1="42" x2="85" y2="40.5"/></g><path d="M60 29 C66.5 38 69.5 44 69.5 49 A9.5 9.5 0 0 1 50.5 49 C50.5 44 53.5 38 60 29 Z" fill="#c9a457"/><path d="M60 39 C63.2 44 64.6 47 64.6 50 A4.6 4.6 0 0 1 55.4 50 C55.4 47 56.8 44 60 39 Z" fill="#f6efdf"/><rect x="58.9" y="57.5" width="2.2" height="3" fill="#f6efdf"/><rect x="35" y="60" width="50" height="3.2" rx="1.6" fill="#c9a457"/><path d="M39 63.2 H81 C79 72 71 77.5 60 77.5 C49 77.5 41 72 39 63.2 Z" fill="#c9a457"/><path d="M44 66 H76" stroke="#1f4a3c" stroke-width=".9" opacity=".55"/><path d="M56.5 77.3 H63.5 L62 84 H58 Z" fill="#c9a457"/><path d="M47 89.5 C50 85.5 70 85.5 73 89.5 Z" fill="#c9a457"/></svg><h1>Nâdide</h1><p id="loadmsg">Külliyat hazırlanıyor…</p><div class="spin"></div></div></div>
+<div id="loader"><div class="c">
+  <svg viewBox="0 0 120 120" role="img" aria-label="Nâdide mührü"><use href="#seal"/></svg>
+  <h1>Nâdide</h1><div class="tg">Risale-i Nur Lügatı</div>
+  <p id="loadmsg">Külliyat hazırlanıyor…</p><div class="spin"></div>
+</div></div>
 
-<div class="wrap">
-  <header class="hero">
-    <svg class="seal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Nâdide mührü: kandil"><circle cx="60" cy="60" r="58" fill="#1f4a3c"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="#c9a457" stroke-width="2.2"/><circle cx="60" cy="60" r="49.5" fill="none" stroke="#c9a457" stroke-width=".9" stroke-dasharray="1.6 2.4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c9a457" stroke-width=".8"/><g stroke="#c9a457" stroke-width="1.6" stroke-linecap="round" opacity=".75"><line x1="60" y1="26" x2="60" y2="21"/><line x1="47" y1="30.5" x2="43.5" y2="27"/><line x1="73" y1="30.5" x2="76.5" y2="27"/><line x1="40" y1="42" x2="35" y2="40.5"/><line x1="80" y1="42" x2="85" y2="40.5"/></g><path d="M60 29 C66.5 38 69.5 44 69.5 49 A9.5 9.5 0 0 1 50.5 49 C50.5 44 53.5 38 60 29 Z" fill="#c9a457"/><path d="M60 39 C63.2 44 64.6 47 64.6 50 A4.6 4.6 0 0 1 55.4 50 C55.4 47 56.8 44 60 39 Z" fill="#f6efdf"/><rect x="58.9" y="57.5" width="2.2" height="3" fill="#f6efdf"/><rect x="35" y="60" width="50" height="3.2" rx="1.6" fill="#c9a457"/><path d="M39 63.2 H81 C79 72 71 77.5 60 77.5 C49 77.5 41 72 39 63.2 Z" fill="#c9a457"/><path d="M44 66 H76" stroke="#1f4a3c" stroke-width=".9" opacity=".55"/><path d="M56.5 77.3 H63.5 L62 84 H58 Z" fill="#c9a457"/><path d="M47 89.5 C50 85.5 70 85.5 73 89.5 Z" fill="#c9a457"/></svg>
-    <h1>Nâdide</h1>
-    <div class="tagline">Risale-i Nur Lügatı</div>
-    <p>Külliyatta yalnız bir kitapta ya da bir bölümde geçen kelimeleri bulun, bir kelimenin nerelerde geçtiğini görün.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1f4a3c"/><circle cx="60" cy="60" r="54.5" fill="none" stroke="#c9a457" stroke-width="2.2"/><circle cx="60" cy="60" r="49.5" fill="none" stroke="#c9a457" stroke-width=".9" stroke-dasharray="1.6 2.4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c9a457" stroke-width=".8"/><g stroke="#c9a457" stroke-width="1.6" stroke-linecap="round" opacity=".75"><line x1="60" y1="26" x2="60" y2="21"/><line x1="47" y1="30.5" x2="43.5" y2="27"/><line x1="73" y1="30.5" x2="76.5" y2="27"/><line x1="40" y1="42" x2="35" y2="40.5"/><line x1="80" y1="42" x2="85" y2="40.5"/></g><path d="M60 29 C66.5 38 69.5 44 69.5 49 A9.5 9.5 0 0 1 50.5 49 C50.5 44 53.5 38 60 29 Z" fill="#c9a457"/><path d="M60 39 C63.2 44 64.6 47 64.6 50 A4.6 4.6 0 0 1 55.4 50 C55.4 47 56.8 44 60 39 Z" fill="#f6efdf"/><rect x="58.9" y="57.5" width="2.2" height="3" fill="#f6efdf"/><rect x="35" y="60" width="50" height="3.2" rx="1.6" fill="#c9a457"/><path d="M39 63.2 H81 C79 72 71 77.5 60 77.5 C49 77.5 41 72 39 63.2 Z" fill="#c9a457"/><path d="M44 66 H76" stroke="#1f4a3c" stroke-width=".9" opacity=".55"/><path d="M56.5 77.3 H63.5 L62 84 H58 Z" fill="#c9a457"/><path d="M47 89.5 C50 85.5 70 85.5 73 89.5 Z" fill="#c9a457"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16.5 4.6 3.8-1 3.2 15.5-3.8 1z" transform="translate(-2 1)"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><svg viewBox="0 0 120 120"><use href="#seal"/></svg><div><b>Nâdide</b><span>Risale-i Nur Lügatı</span></div></div>
+    <div class="nlabel">Araştır</div>
+    <button class="nav" data-v="nadide"><svg><use href="#i-gem"/></svg><div>Nâdide Kelimeler<small>Yalnız bir yerde geçenler</small></div></button>
+    <button class="nav" data-v="bolumler"><svg><use href="#i-books"/></svg><div>Kitaplar ve Bölümler<small>Bölüm künyeleri</small></div></button>
+    <div class="nlabel">Benim</div>
+    <button class="nav" data-v="defter"><svg><use href="#i-mark"/></svg><div>Defterim<small>Yıldızladığım kelimeler</small></div><span class="badge" id="defcount" hidden></span></button>
+    <div class="grow"></div>
+    <button class="nav" id="installbtn" hidden><svg><use href="#i-dl"/></svg><div>Uygulamayı yükle<small>Telefona ya da bilgisayara</small></div></button>
+    <button class="nav" id="helpbtn"><svg><use href="#i-help"/></svg><div>Nasıl çalışır?</div></button>
     <div class="stats" id="stats"></div>
-    <div class="modes"><div class="seg" id="modes">
-      <button data-m="ozgu" class="on">Nâdide Kelimeler</button>
-      <button data-m="ara">Kelime Ara</button>
-    </div></div>
-  </header>
+  </aside>
 
-  <!-- ÖZGÜ KELİMELER -->
-  <section id="m-ozgu">
-    <div class="card">
-      <p class="lead">Seçimleri değiştirerek cümleyi kurun, sonuçlar hemen aşağıda belirir.</p>
-      <div class="sentence">
-        <span class="pick"><select id="o-book" aria-label="Kitap"></select></span>
-        <span id="o-ki">kitabının</span>
-        <span class="pick o-one"><select id="o-sec" aria-label="Bölüm"></select></span>
-        <span class="o-one">geçen, ama</span>
-        <span class="pick o-one"><select id="o-ref" aria-label="Karşılaştırma"></select></span>
-        <span class="o-one">geçmeyen</span>
-        <span class="o-all hidden">yalnız tek bir kitapta geçen</span>
-        <span class="pick"><select id="o-kind" aria-label="Tür">
-          <option value="w">kelimeler</option>
-          <option value="g">kelime grupları</option>
-        </select></span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="reshead">
-        <div class="big" id="o-count">–</div>
-        <div class="restext" id="o-text"></div>
-        <div class="tools">
-          <input class="input" id="o-filter" placeholder="Bu listede ara…">
-          <button class="ghost" id="o-sort" title="Sıralama">Sıklığa göre</button>
-          <button class="ghost" id="o-csv" title="Listeyi Excel ile açılabilen dosya olarak indir">⤓ İndir</button>
+  <main class="main">
+    <div class="inner">
+      <header class="top">
+        <div class="mbrand"><svg viewBox="0 0 120 120"><use href="#seal"/></svg><b>Nâdide</b></div>
+        <h1 id="vtitle">Nâdide Kelimeler</h1>
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" placeholder="Kelime ya da ifade arayın…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button class="clr" id="qclr" title="Temizle" hidden>×</button>
+          <div class="sugg" id="sugg"></div>
         </div>
-      </div>
-      <div class="list" id="o-list"></div>
-      <div class="more" id="o-more"></div>
-    </div>
-  </section>
+      </header>
 
-  <!-- KELİME ARA -->
-  <section id="m-ara" class="hidden">
-    <div class="card">
-      <div class="searchbox">
-        <input id="a-q" placeholder="Bir kelime veya kelime grubu yazın…" autocomplete="off" spellcheck="false">
-        <button class="go" id="a-go" aria-label="Ara">→</button>
-        <div class="sugg" id="a-sugg"></div>
-      </div>
-      <div class="examples">Örnek: <button>tefrih</button><button>vehim</button><button>kâinat</button><button>lisan-ı hal</button><button>Bismillah her hayrın başıdır</button>
-        <div style="margin-top:6px;color:var(--faint)">Şapkasız yazabilirsiniz (kainat = kâinat). Ekli yazsanız da kökü bulunur (vehminin → vehim). <button type="button" class="histbtn" id="a-histbtn">Arama geçmişi</button></div>
-      </div>
-    </div>
-    <div class="card hidden" id="a-res">
-      <div class="wordhead"><h2 id="a-word"></h2><div class="restext" id="a-text"></div></div>
-      <div class="forms" id="a-forms"></div>
-      <div class="books" id="a-books" style="margin-top:18px;border-top:1px solid var(--line)"></div>
-      <p class="lead" style="margin:12px 0 0">Kitaba tıklayınca bölümleri, bölüme tıklayınca kelimenin geçtiği cümleler açılır.</p>
-    </div>
-  </section>
+      <!-- NÂDİDE KELİMELER -->
+      <section class="view" id="v-nadide">
+        <div class="card orn">
+          <p class="eyebrow">Cümleyi kurun</p>
+          <div class="sentence">
+            <span class="pick"><select id="o-book" aria-label="Kitap"></select></span>
+            <span id="o-ki">kitabının</span>
+            <span class="pick o-one"><select id="o-sec" aria-label="Bölüm"></select></span>
+            <span class="o-one">geçen, ama</span>
+            <span class="pick o-one"><select id="o-ref" aria-label="Karşılaştırma"></select></span>
+            <span class="o-one">geçmeyen</span>
+            <span class="o-all" hidden>yalnız tek bir kitapta geçen</span>
+            <span class="pick"><select id="o-kind" aria-label="Tür">
+              <option value="w">kelimeler</option>
+              <option value="g">kelime grupları</option>
+            </select></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="reshead">
+            <div class="big" id="o-count">–</div>
+            <div class="restext" id="o-text"></div>
+            <div class="tools">
+              <button class="ghost" id="o-sort" title="Sıralama">Sıklığa göre</button>
+              <button class="ghost" id="o-csv" title="Listeyi Excel ile açılabilen dosya olarak indir">⤓ İndir</button>
+            </div>
+          </div>
+          <div class="list" id="o-list"></div>
+          <div class="more" id="o-more"></div>
+        </div>
+      </section>
 
-  <footer>Kelimeler ekleriyle birlikte köküne göre değerlendirilir (vehim, vehmi, vehminin = vehim). · <button id="helpbtn">Nasıl çalışır?</button></footer>
+      <!-- KELİME -->
+      <section class="view" id="v-word" hidden><div class="card orn" id="w-card"></div></section>
+
+      <!-- KİTAPLAR -->
+      <section class="view" id="v-bolumler" hidden>
+        <p class="lead">Bir kitaba dokunun; bölümlerini, her bölümün kelime sayısını ve kendine özgü kelimelerini görün.</p>
+        <div class="shelf" id="shelf"></div>
+      </section>
+      <section class="view" id="v-book" hidden><div class="card orn" id="book-card"></div></section>
+      <section class="view" id="v-kunye" hidden><div class="card orn" id="kunye-card"></div></section>
+
+      <!-- DEFTERİM -->
+      <section class="view" id="v-defter" hidden><div class="card orn" id="defter-card"></div></section>
+    </div>
+  </main>
 </div>
 
-<div class="scrim" id="scrim"></div>
-<aside id="ctx" aria-hidden="true">
-  <div class="hd"><div style="flex:1"><h2 id="ctx-title"></h2><div class="restext" id="ctx-sub"></div></div><button class="x" id="ctx-x" title="Kapat">×</button></div>
-  <div class="bd" id="ctx-body"></div>
-</aside>
+<nav class="tabbar">
+  <button data-v="nadide"><svg><use href="#i-gem"/></svg>Nâdide</button>
+  <button data-v="bolumler"><svg><use href="#i-books"/></svg>Kitaplar</button>
+  <button data-v="defter"><svg><use href="#i-mark"/></svg>Defterim<span class="badge" id="defcount2" hidden></span></button>
+  <button id="morebtn"><svg><use href="#i-more"/></svg>Daha</button>
+</nav>
 
 <dialog id="help">
   <h3>Nasıl çalışır?</h3>
   <ul>
-    <li><b>Nâdide Kelimeler:</b> Bir kitap seçin. İsterseniz bir bölüm de seçin (ör. Birinci Söz). Program o yerde geçip seçtiğiniz karşılaştırma alanında hiç geçmeyen kelimeleri listeler.</li>
-    <li><b>Kelime Ara:</b> Bir kelimenin hangi kitapta ve bölümde kaç kez geçtiğini gösterir.</li>
-    <li>Kelimeler <b>köküne göre</b> sayılır. <i>vehim, vehmi, vehminin</i> tek kelimedir. Bir kelimenin özgü sayılması için bütün ekli hâllerinin de yalnız o yerde geçmesi gerekir. Her kelimenin altında kapsadığı yazılışlar gösterilir.</li>
-    <li>Kökler külliyatın kendisinden çıkarılır, sözlük kullanılmaz. Bu yüzden nadiren yanlış birleştirme veya ayırma olabilir.</li>
-    <li>Arap harfli metinler (âyet, hadis, dua) ile Fihrist ve İçindekiler bölümleri hesaba katılmaz.</li>
+    <li><b>Nâdide Kelimeler:</b> Cümleyi kurun: bir kitap (isterseniz bir bölüm) seçin. Program o yerde geçip seçtiğiniz karşılaştırma alanında hiç geçmeyen kelimeleri listeler. “Tüm kitaplar” seçilirse her kitabın yalnız kendisinde geçen kelimeleri tek listede çıkar.</li>
+    <li><b>Arama kutusu:</b> Yazdıkça liste süzülür. Kelime listede yoksa külliyatta nerelerde geçtiği hemen orada açılır. Enter’a basınca kelimenin sayfası açılır. Boş kutuya dokununca arama geçmişi çıkar.</li>
+    <li><b>Kelime sayfası:</b> “Geçtiği yerler” kitap → bölüm → cümle olarak açılır. “Yanındaki kelimeler” bir kelimenin aynı cümlede ya da hemen yakınında en sık hangi kelimelerle geçtiğini, kaç kez ve yüzde kaç oranında olduğunu gösterir.</li>
+    <li><b>Kitaplar ve Bölümler:</b> Her bölümün künyesi: kelime sayısı, farklı kök sayısı, en sık kelimeleri (köküne göre) ve külliyatta yalnız o bölümde geçen kelimeleri.</li>
+    <li><b>Defterim:</b> ☆ işaretiyle kelime saklayın. Klasör görünümünde kitap → bölüm olarak, liste görünümünde geçtiği yerlerle birlikte görürsünüz. Defter bu cihazda saklanır.</li>
+    <li>Kelimeler <b>köküne göre</b> sayılır (vehim, vehmi, vehminin = vehim). Kökler külliyatın kendisinden çıkarılır; nadiren yanlış birleştirme olabilir. Arap harfli metinler hesaba katılmaz.</li>
   </ul>
-  <div style="text-align:right;margin-top:14px"><button class="ghost" onclick="this.closest('dialog').close()">Tamam</button></div>
+  <div style="text-align:right;margin-top:14px"><button class="btn" onclick="this.closest('dialog').close()">Tamam</button></div>
+</dialog>
+
+<dialog id="moredlg">
+  <h3>Nâdide</h3>
+  <p class="lead" id="mstats"></p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="ghost" id="m-install" hidden>⤓ Uygulamayı telefona yükle</button>
+    <button class="ghost" id="m-help">Nasıl çalışır?</button>
+  </div>
+  <div style="text-align:right;margin-top:16px"><button class="btn" onclick="this.closest('dialog').close()">Kapat</button></div>
+</dialog>
+
+<dialog id="installdlg">
+  <h3>Telefona yükleme</h3>
+  <p><b>iPhone / iPad (Safari):</b> Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b>.</p>
+  <p><b>Android (Chrome):</b> Sağ üstteki <b>⋮</b> menüsü → <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>.</p>
+  <p><b>Bilgisayar (Chrome / Edge):</b> Adres çubuğunun sağındaki <b>yükle</b> simgesine tıklayın.</p>
+  <p class="lead">Yüklendikten sonra Nâdide kendi simgesiyle açılır; açtığınız kitaplar internetsiz de kullanılabilir.</p>
+  <div style="text-align:right"><button class="btn" onclick="this.closest('dialog').close()">Tamam</button></div>
 </dialog>
 
 <script>
 "use strict";
 // =================== veri ===================
 let BOOKS=[], SECS=[], RAW=null;
-let TERMS=[], NW=null, POFF=null, PSID=null, PCNT=null, TOT=null, FOLD=null, FORM2ROOT=null;
+let TERMS=[], NW=null, POFF=null, PSID=null, PCNT=null, TOT=null, FOLD=null, FORM2ROOT=null, STOPI=null, TIDX=null;
 const FORMS={}, TEXT={}, TEXTWAIT={};
 function RL_SECTIONS(d){BOOKS=d.books;SECS=d.sections;window.INDEX_PARTS=d.indexParts||1;window.WORD_PARTS=d.wordParts||d.indexParts||1;if(d.ver)BUST=d.ver;}
 function RL_INDEX(s){RAW=RAW?RAW+'\n'+s:s;}
 function RL_T(id,blocks){TEXT[id]=blocks;(TEXTWAIT[id]||[]).forEach(f=>f(blocks));delete TEXTWAIT[id];}
-// sections.js her açılışta taze alınır; diğer veriler onun sürüm damgasıyla istenir,
-// böylece tarayıcı bunları önbellekte tutar ve veri değişmedikçe yeniden indirmez
+// sections.js her açılışta taze alınır; diğer veriler onun sürüm damgasıyla istenir (önbellekte kalır)
 let BUST=Date.now();
 function loadScript(src,ordered){return new Promise((ok,no)=>{const s=document.createElement('script');if(ordered)s.async=false;s.src=src+'?v='+BUST;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s);});}
-// parçaları aynı anda indirir, sırayla çalıştırır
-const loadParts=(a,b,msg)=>{let d=0;const n=b-a+1;return Promise.all(Array.from({length:n},(_,k)=>loadScript('data/index'+(a+k)+'.js',true).then(()=>msg&&msg(++d,n))));};
+const loadParts=(a,b)=>Promise.all(Array.from({length:b-a+1},(_,k)=>loadScript('data/index'+(a+k)+'.js',true)));
 let GROUPS_READY=false;
 function loadText(id){
   if(TEXT[id])return Promise.resolve(TEXT[id]);
@@ -294,7 +460,7 @@ function loadText(id){
 // dizini ayrıştırır; ikinci çağrıda (kelime grupları) var olanın sonuna ekler
 function parseIndex(){
   const lines=RAW.split('\n'); RAW=null; const n0=TERMS.length, n=n0+lines.length;
-  const grow=(A,len)=>{const a=new A.constructor(len); if(A) a.set(A.subarray(0,Math.min(A.length,len))); return a;};
+  const grow=(A,len)=>{const a=new A.constructor(len); a.set(A.subarray(0,Math.min(A.length,len))); return a;};
   if(n0){ NW=grow(NW,n); POFF=grow(POFF,n+1); TOT=grow(TOT,n); }
   else { NW=new Uint8Array(n); POFF=new Uint32Array(n+1); TOT=new Uint32Array(n); }
   let p=n0?POFF[n0]:0, cap=n0?PSID.length:1000000;
@@ -317,7 +483,7 @@ function parseIndex(){
     }
     TOT[i]=tot;
   }
-  POFF[n]=p; FOLD=null; // arama için katlanmış liste yeniden kurulsun
+  POFF[n]=p; FOLD=null; TIDX=null;
 }
 
 // =================== yardımcılar ===================
@@ -326,12 +492,17 @@ const trLower=s=>s.toLocaleLowerCase('tr');
 const fold=s=>trLower(s).replace(/[âàáā]/g,'a').replace(/[îìíī]/g,'i').replace(/[ûùúū]/g,'u').replace(/ô/g,'o').replace(/['‘`]/g,'’');
 const esc=s=>String(s).normalize('NFC').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>n.toLocaleString('tr-TR');
+const pct=(n,t)=>{if(!t)return '%0';const v=100*n/t;return '%'+(v>=10||v===0?Math.round(v):v.toFixed(1)).toString().replace('.',',');};
 const formsOf=i=>FORMS[i]?FORMS[i].split('|'):[TERMS[i]];
 const qOf=i=>NW[i]===0?formsOf(i).map(f=>[f]):[TERMS[i].split(' ').map(trLower)];
-function buildFold(){ if(FOLD) return; FOLD=new Array(TERMS.length); FORM2ROOT=new Map();
-  for(let i=0;i<TERMS.length;i++){FOLD[i]=fold(TERMS[i]); if(NW[i]===0) for(const f of formsOf(i)) FORM2ROOT.set(fold(f),i);} }
-// Türkçe ek: "Sözler’de", "Mektubat’ta"
-function sfx(word,type){ // type: 'de' | 'in'
+// bağlaç, zamir, yardımcı fiil ve sayı gibi anlamca zayıf kelimeler (yakın kelimeler ve en sık kelimelerde gizlenir)
+const STOPW=`ve bir o bu ki ile için gibi olan hem her bütün sen eder de etmek ben çok eden en der var olduğu ediyor kadar şu onlar şey kendi ise biz öyle da onun değil karşı işte dahi ne belki sonra siz fakat evet daha olur ettiği etmiş pek tam edip olarak çünkü ona yok dair tek yalnız beraber eğer hiçbir başka şimdi diye böyle nasıl halde evvel yani veya ey bana bazı edecek madem gelen hattâ hatta etme ederek hiç surette defa göre tâ onu olmak hükmünde olsa mesela yine aynı den olması olmuş i olacak halbuki demek dedi bulunan gayet ziyade lâzım elbette ya yahut ancak şöyle niçin neden bunu buna bunun şunu onları bunlar şunlar bize size beni seni bizi sizi onda bunda kim kimse hangi nerede orada burada iken idi imiş olup olduğunu olmaz oluyor olursa olsun et eyle edilir edilmiş edilen etti eden ederim ederiz etmez mi mu mı mü sanki ister gerek lâkin amma hususan zira keza iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli altmış yetmiş seksen doksan yüz bin birinci ikinci üçüncü dördüncü beşinci altıncı yedinci sekizinci dokuzuncu onuncu ise ile vesaire vs ilh`.split(/\s+/);
+let STOPSET=null;
+function buildFold(){ if(FOLD) return; FOLD=new Array(TERMS.length); FORM2ROOT=new Map(); STOPSET=STOPSET||new Set(STOPW.map(fold));
+  STOPI=new Uint8Array(TERMS.length);
+  for(let i=0;i<TERMS.length;i++){FOLD[i]=fold(TERMS[i]); if(NW[i]===0){ for(const f of formsOf(i)) FORM2ROOT.set(fold(f),i); if(STOPSET.has(FOLD[i])) STOPI[i]=1; }} }
+function termIndex(t){ if(!TIDX){TIDX=new Map(); for(let i=0;i<TERMS.length;i++) if(!TIDX.has(TERMS[i])) TIDX.set(TERMS[i],i);} const i=TIDX.get(t); return i===undefined?-1:i; }
+function sfx(word,type){ // Türkçe ek: "Sözler’de", "Sözler’in"
   const w=word.replace(/[^A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ]+$/,''); const lw=trLower(w);
   const vs=lw.match(/[aeıioöuüâîû]/g)||['e']; let v=vs[vs.length-1].replace('â','a').replace('î','i').replace('û','u');
   const last=lw.slice(-1), hard='fstkçşhp'.includes(last), vowelEnd='aeıioöuü'.includes(last);
@@ -341,156 +512,16 @@ function sfx(word,type){ // type: 'de' | 'in'
 const LET='A-Za-zÀ-ÖØ-öø-ɏḀ-ỿ';
 const TOKEN_RE=new RegExp('['+LET+']+(?:[-’\'][' +LET+ ']+)*','g');
 const BREAK_RE=/[.,;:!?()\[\]{}“”"«»…–—\/\\|*<>=+]|\s-\s|\d|[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
-
-// açılır kutuyu yalnız seçili metin kadar genişlet
-let MEAS=null;
-function autosize(){
-  if(!MEAS){MEAS=document.createElement('span');MEAS.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:600 25px var(--serif)';document.body.appendChild(MEAS);}
-  document.querySelectorAll('.sentence select').forEach(s=>{
-    MEAS.style.fontSize=getComputedStyle(s).fontSize;
-    MEAS.textContent=s.options[s.selectedIndex]?s.options[s.selectedIndex].text:'';
-    s.style.width=(MEAS.offsetWidth+50)+'px';
-  });
-}
-window.addEventListener('resize',debounce2(autosize,100));
-function debounce2(f,ms){let h;return()=>{clearTimeout(h);h=setTimeout(f,ms);};}
-
-// =================== ÖZGÜ KELİMELER ===================
-let O={res:[],shown:0,tgt:null,sort:'cnt'};
-function fillSec(){
-  const b=+$('o-book').value;
-  $('o-ki').textContent=b<0?'içinde':'kitabının';
-  document.querySelectorAll('.o-one').forEach(e=>e.classList.toggle('hidden',b<0));
-  document.querySelectorAll('.o-all').forEach(e=>e.classList.toggle('hidden',b>=0));
-  if(b<0){ $('o-sec').innerHTML='<option value="-1">yalnız tek bir kitapta</option>'; return fillRef(); }
-  $('o-sec').innerHTML='<option value="-1">tamamında</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)} bölümünde</option>`).join('');
-  fillRef();
-}
-function fillRef(){
-  const b=+$('o-book').value, s=+$('o-sec').value, cur=$('o-ref').value;
-  $('o-ref').innerHTML = b<0 ? '<option value="all">başka hiçbir kitapta</option>' : s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
-    : `<option value="all">külliyatın başka hiçbir yerinde</option><option value="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</option>`;
-  if(s>=0 && cur==='book') $('o-ref').value='book';
-}
-function computeOzgu(){
-  const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value;
-  const der=true, N=SECS.length; // derleme kitaplar her zaman hesaba katılır
-  if(kind==='g'&&!GROUPS_READY){ autosize(); O.res=[]; $('o-count').textContent='…'; $('o-text').textContent='Kelime grupları yükleniyor, birkaç saniye sürer…'; $('o-list').innerHTML='<div class="spin"></div>'; $('o-more').innerHTML=''; return; }
-  const tgt=new Uint8Array(N), inref=new Uint8Array(N);
-  if(b<0) return computeOzguAll(kind,der);
-  if(s<0) BOOKS[b].sections.forEach(id=>tgt[id]=1); else tgt[s]=1;
-  if(ref==='book') BOOKS[b].sections.forEach(id=>inref[id]=1);
-  else SECS.forEach(x=>{ if(der||!BOOKS[x.b].derleme) inref[x.id]=1; });
-  const fl=fold($('o-filter').value.trim());
-  if(fl) buildFold();
-  const res=[];
-  for(let i=0;i<TERMS.length;i++){
-    const nw=NW[i]; if(kind==='w'?nw!==0:nw<2) continue;
-    let tc=0, ok=true;
-    for(let p=POFF[i],e=POFF[i+1];p<e;p++){ const sd=PSID[p]; if(tgt[sd]) tc+=PCNT[p]; else if(inref[sd]){ok=false;break;} }
-    if(!ok||!tc) continue;
-    if(kind==='g' && tc<2 && TOT[i]<2) continue;
-    if(fl && FOLD[i].indexOf(fl)<0) continue;
-    res.push([i,tc]);
-  }
-  if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
-  else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
-  O.res=res; O.shown=0; O.tgt=tgt; O.whole=s<0; O.all=false; autosize();
-  const where=s<0?BOOKS[b].name:SECS[s].t;
-  const other=ref==='book'?`${sfx(BOOKS[b].name,'in')} diğer bölümlerinde`:(s<0?'külliyatın diğer kitaplarında':'külliyatın başka hiçbir yerinde');
-  $('o-count').textContent=fmt(res.length);
-  $('o-text').innerHTML=`${kind==='w'?'kelime':'kelime grubu'} <b>${esc(sfx(where,'de'))}</b> geçiyor, ${other} geçmiyor.`;
-  $('o-list').innerHTML='';
-  if(fl) $('o-text').innerHTML+=` <span style="color:var(--faint)">· “${esc($('o-filter').value.trim())}” süzgeciyle</span>`;
-  if(!res.length&&fl){ $('o-list').innerHTML=whyNot(kind); }
-  else if(!res.length){
-    const hint = (s>=0&&ref==='all' ? `Karşılaştırmayı “${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde” olarak değiştirmeyi deneyin.` : '');
-    $('o-list').innerHTML=`<div class="empty"><div class="big">—</div>Bu seçime uyan ${kind==='w'?'kelime':'kelime grubu'} bulunamadı.<br>${hint}</div>`;
-  }
-  moreOzgu();
-}
-// süzgeçteki kelime listede yoksa nedenini söyle: külliyatta nerelerde geçtiğini göster
-function whyNot(kind){
-  const raw=$('o-filter').value.trim(), q=fold(raw).replace(/\s+/g,' '); buildFold();
-  let hit=-1;
-  for(let i=0;i<TERMS.length;i++) if((kind==='w'?NW[i]===0:NW[i]>=2)&&FOLD[i]===q){hit=i;break;}
-  if(hit<0&&kind==='w'&&FORM2ROOT.has(q)) hit=FORM2ROOT.get(q);
-  const box=h=>`<div class="empty"><div class="big">—</div>${h}</div>`;
-  if(hit<0) return box(`“${esc(raw)}” ile başlayan ya da onu içeren bir ${kind==='w'?'kelime':'kelime grubu'} bu listede yok.<br>Tam kelimeyi yazarsanız külliyatta nerelerde geçtiğini burada gösteririm.`);
-  const d=bookDist(hit);
-  return box(`<b>“${esc(TERMS[hit])}”</b> bu listede yok, çünkü külliyatta <b>${d.length} kitapta</b> geçiyor:<br>`+
-    d.map(([b,n])=>`${esc(BOOKS[b].name)} (${n} kez)`).join(' · ')+
-    `<div style="margin-top:12px"><button class="ghost" data-show="${hit}">Geçtiği yerleri göster</button></div>`);
-}
-// "Tüm kitaplar": hesaba katılan kitaplardan yalnız birinde geçenler
-function computeOzguAll(kind,der){
-  const N=SECS.length, tgt=new Uint8Array(N);
-  SECS.forEach(x=>{ if(der||!BOOKS[x.b].derleme) tgt[x.id]=1; });
-  const fl=fold($('o-filter').value.trim()); if(fl) buildFold();
-  const res=[];
-  for(let i=0;i<TERMS.length;i++){
-    const nw=NW[i]; if(kind==='w'?nw!==0:nw<2) continue;
-    let bk=-1, tc=0, ok=true;
-    for(let p=POFF[i],e=POFF[i+1];p<e;p++){ const sd=PSID[p]; if(!tgt[sd]) continue; const xb=SECS[sd].b;
-      if(bk<0) bk=xb; else if(bk!==xb){ok=false;break;} tc+=PCNT[p]; }
-    if(!ok||bk<0) continue;
-    if(kind==='g' && tc<2 && TOT[i]<2) continue;
-    if(fl && FOLD[i].indexOf(fl)<0) continue;
-    res.push([i,tc,bk]);
-  }
-  if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
-  else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
-  O.res=res; O.shown=0; O.tgt=tgt; O.whole=true; O.all=true; autosize();
-  $('o-count').textContent=fmt(res.length);
-  $('o-text').innerHTML=`${kind==='w'?'kelime':'kelime grubu'} külliyatta <b>yalnız tek bir kitapta</b> geçiyor.`;
-  $('o-list').innerHTML='';
-  if(fl) $('o-text').innerHTML+=` <span style="color:var(--faint)">· “${esc($('o-filter').value.trim())}” süzgeciyle</span>`;
-  if(!res.length) $('o-list').innerHTML=fl?whyNot(kind):`<div class="empty"><div class="big">—</div>Bu seçime uyan ${kind==='w'?'kelime':'kelime grubu'} bulunamadı.</div>`;
-  moreOzgu();
-}
-function bookDist(i){ // [[kitap, geçiş], …] çoktan aza
-  const m=new Map(); for(let p=POFF[i];p<POFF[i+1];p++){const b=SECS[PSID[p]].b;m.set(b,(m.get(b)||0)+PCNT[p]);}
-  return [...m.entries()].sort((a,b)=>b[1]-a[1]);
-}
-const pct=(n,t)=>{const v=100*n/t;return '%'+(v>=10||v===0?Math.round(v):v.toFixed(1)).toString().replace('.',',');};
+const SENT_RE=/[.!?…;]|\s[–—-]\s/;
+const debounce=(f,ms)=>{let h;return(...a)=>{clearTimeout(h);h=setTimeout(()=>f(...a),ms);};};
+function bookDist(i){ const m=new Map(); for(let p=POFF[i];p<POFF[i+1];p++){const b=SECS[PSID[p]].b;m.set(b,(m.get(b)||0)+PCNT[p]);} return [...m.entries()].sort((a,b)=>b[1]-a[1]); }
+function secsOf(i){ const a=[]; for(let p=POFF[i];p<POFF[i+1];p++) a.push(PSID[p]); return a; }
+function cntIn(i,sid){ for(let p=POFF[i];p<POFF[i+1];p++) if(PSID[p]===sid) return PCNT[p]; return 0; }
 function secList(i,tgt){const a=[];for(let p=POFF[i];p<POFF[i+1];p++) if(tgt[PSID[p]]) a.push(SECS[PSID[p]].t+(PCNT[p]>1?' ('+PCNT[p]+')':''));return a;}
-function moreOzgu(){
-  const end=Math.min(O.res.length,O.shown+300); let h='';
-  for(let k=O.shown;k<end;k++){
-    const [i,c,bk]=O.res[k]; const meta=[];
-    if(O.all) meta.push(`<span><b>${esc(BOOKS[bk].name)}</b></span>`);
-    if(NW[i]===0){const f=formsOf(i); if(f.length>1) meta.push(`<span>${f.length} yazılış: ${esc(f.slice(0,8).join(', '))}${f.length>8?'…':''}</span>`);}
-    if(O.whole) meta.push(`<span>${esc(secList(i,O.tgt).join(', '))}</span>`);
-    let also='';
-    if(TOT[i]>c){ // seçili alanın dışında da geçiyor (derleme kitaplar ya da aynı kitabın diğer bölümleri)
-      const d=bookDist(i);
-      also=`<div class="also">Külliyatta toplam <b>${fmt(TOT[i])}</b> kez: `+d.slice(0,5).map(([b,n])=>`${esc(BOOKS[b].name)} ${n} <em>(${pct(n,TOT[i])})</em>`).join(' · ')+(d.length>5?` · +${d.length-5} kitap`:'')+'</div>';
-    }
-    h+=`<div class="item" data-i="${i}"><div class="no">${k+1}</div><div class="w">${esc(TERMS[i])}</div><div class="cnt">${c} kez</div>${meta.length?`<div class="meta">${meta.join('')}</div>`:''}${also}</div>`;
-  }
-  $('o-list').insertAdjacentHTML('beforeend',h); O.shown=end;
-  $('o-more').innerHTML=O.shown<O.res.length?`<button class="ghost" id="o-morebtn">Daha fazla göster · ${fmt(O.res.length-O.shown)} kaldı</button>`:'';
-  const mb=$('o-morebtn'); if(mb) mb.onclick=moreOzgu;
-}
-function csvOzgu(){
-  const rows=[O.all?['Kelime','Geçiş','Kitap','Yazılışlar','Bölümler']:['Kelime','Geçiş','Yazılışlar','Bölümler']];
-  for(const [i,c,bk] of O.res) rows.push(O.all?[TERMS[i],c,BOOKS[bk].name,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]:[TERMS[i],c,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]);
-  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  let framed=true; try{framed=window.self!==window.top;}catch(e){}
-  if(framed){
-    // Claude yapıt görüntüleyicisinde dosya indirme engelli: listeyi panoya kopyala (Excel'e yapıştırılabilir)
-    const tsv=rows.map(r=>r.map(x=>String(x).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
-    const btn=$('o-csv'), old=btn.innerHTML;
-    const done=t=>{btn.textContent=t;setTimeout(()=>btn.innerHTML=old,1800);};
-    navigator.clipboard.writeText(tsv).then(()=>done('Panoya kopyalandı ✓'),()=>done('Kopyalanamadı'));
-    return;
-  }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  const s=+$('o-sec').value, bb=+$('o-book').value; a.download='ozgu-kelimeler-'+(bb<0?'tum-kitaplar':s<0?BOOKS[bb].name:SECS[s].t).replace(/[^\wçğıöşüâîûÇĞİÖŞÜ-]+/g,'_')+'.csv'; a.click();
-}
+const COVERS=[['#1f4a3c','#123027'],['#6b1f2a','#3f1118'],['#1e2f52','#111b33'],['#5a3a1d','#33200f'],['#2f4a1f','#1a2c10'],['#4a1f4a','#2a102a']];
+function coverHTML(b,extra){ const c=COVERS[b%COVERS.length]; return `<button class="cover" data-b="${b}" style="--c1:${c[0]};--c2:${c[1]}"><span class="ct">${esc(BOOKS[b].name)}</span><span class="cs">${BOOKS[b].sections.length} bölüm</span>${extra||''}</button>`; }
 
-// =================== BAĞLAM ===================
-let CTX_TOKEN=0;
+// =================== metin içinde bulma ===================
 function findInBlock(txt,qkeys){
   const toks=[]; TOKEN_RE.lastIndex=0; let m;
   while((m=TOKEN_RE.exec(txt))) toks.push([m.index,m.index+m[0].length,trLower(m[0])]);
@@ -502,217 +533,548 @@ function findInBlock(txt,qkeys){
   }
   return out;
 }
-function findFolded(txt,fq){ // şapkadan bağımsız (uzun ifade araması)
-  const ft=fold(txt); for(const w of fq) if(!ft.includes(w)) return []; // hızlı ön eleme
+function findFolded(txt,fq){ // şapkadan bağımsız (serbest ifade araması)
+  const ft=fold(txt); for(const w of fq) if(!ft.includes(w)) return [];
   const toks=[]; TOKEN_RE.lastIndex=0; let m;
   while((m=TOKEN_RE.exec(txt))) toks.push([m.index,m.index+m[0].length,fold(m[0])]);
   const out=[];
   for(let i=0;i+fq.length<=toks.length;i++){let ok=true;for(let j=0;j<fq.length;j++)if(toks[i+j][2]!==fq[j]){ok=false;break;} if(ok){out.push([toks[i][0],toks[i+fq.length-1][1]]);i+=fq.length-1;}}
   return out;
 }
-function snippet(txt,ranges){
-  const st=txt.length>700?Math.max(0,ranges[0][0]-300):0, en=txt.length>700?Math.min(txt.length,ranges[ranges.length-1][1]+300):txt.length;
+const termMatcher=i=>{
+  if(NW[i]===0){ // kök: bütün yazılışları tek geçişte ara
+    const set=new Set(formsOf(i).map(trLower));
+    return txt=>{ const out=[]; TOKEN_RE.lastIndex=0; let m; while((m=TOKEN_RE.exec(txt))) if(set.has(trLower(m[0]))) out.push([m.index,m.index+m[0].length]); return out; };
+  }
+  const qs=qOf(i); return txt=>{let r=[];for(const q of qs) r=r.concat(findInBlock(txt,q));return r.sort((a,b)=>a[0]-b[0]);};
+};
+const ROOTMEMO=new Map();
+const rootOf=w=>{ let r=ROOTMEMO.get(w); if(r===undefined){ r=FORM2ROOT.get(fold(w)); r=r===undefined?-1:r; ROOTMEMO.set(w,r);} return r; };
+function snippet(txt,ranges,ranges2){
+  const all=ranges.map(r=>[r[0],r[1],'']).concat((ranges2||[]).map(r=>[r[0],r[1],'n'])).sort((a,b)=>a[0]-b[0]);
+  const st=txt.length>700?Math.max(0,all[0][0]-300):0, en=txt.length>700?Math.min(txt.length,all[all.length-1][1]+300):txt.length;
   let h=st>0?'… ':'', l=st;
-  for(const [a,b] of ranges){ if(a<st||b>en) continue; h+=esc(txt.slice(l,a))+'<mark>'+esc(txt.slice(a,b))+'</mark>'; l=b; }
+  for(const [a,b,c] of all){ if(a<l||a<st||b>en) continue; h+=esc(txt.slice(l,a))+`<mark${c?' class="n"':''}>`+esc(txt.slice(a,b))+'</mark>'; l=b; }
   return h+esc(txt.slice(l,en))+(en<txt.length?' …':'');
 }
-function openCtx(){ $('ctx').classList.add('on'); $('scrim').classList.add('on'); $('ctx').setAttribute('aria-hidden','false'); }
-function closeCtx(){ $('ctx').classList.remove('on'); $('scrim').classList.remove('on'); $('ctx').setAttribute('aria-hidden','true'); }
-// kelime paneli: üstte kitaplara dağılım (tıklanabilir), altta seçili kitaptaki cümleler
-function openWord(i,sids,label){
-  const d=bookDist(i), T=TOT[i], m=termMatcher(i);
-  const firstB=sids.length?SECS[sids[0]].b:(d[0]&&d[0][0]);
-  $('ctx-title').textContent=TERMS[i];
-  $('ctx-sub').textContent=`Külliyatta toplam ${fmt(T)} kez, ${d.length} kitapta geçiyor`;
-  $('ctx-body').innerHTML=`<div class="dist"><p class="lead">Kitaplara göre dağılım · cümlelerini görmek için bir kitaba tıklayın</p>`+
-    d.map(([b,n])=>`<div class="drow${b===firstB?' on':''}" data-b="${b}"><div>${esc(BOOKS[b].name)}</div><div class="num">${fmt(n)} kez<em>${pct(n,T)}</em></div><div class="bar" style="width:${Math.max(3,100*n/d[0][1])}%"></div></div>`).join('')+
-    `</div><div id="ctx-list"></div>`;
-  $('ctx-body').querySelector('.dist').onclick=e=>{
-    const r=e.target.closest('.drow'); if(!r) return; const b=+r.dataset.b;
-    $('ctx-body').querySelectorAll('.drow').forEach(x=>x.classList.toggle('on',x===r));
-    const ss=[]; for(let p=POFF[i];p<POFF[i+1];p++) if(SECS[PSID[p]].b===b) ss.push(PSID[p]);
-    showContext(null,m,ss,true);
-  };
-  openCtx();
-  const start=sids.length?sids:(()=>{const ss=[];for(let p=POFF[i];p<POFF[i+1];p++) if(SECS[PSID[p]].b===firstB) ss.push(PSID[p]);return ss;})();
-  showContext(null,m,start,true);
+// paralel yükleyici: bölümleri 12'şer indirir
+async function forSections(sids,fn,tokRef){
+  const list=sids.slice(); const tok=tokRef&&tokRef.v;
+  const work=async()=>{ while(list.length){ const s=list.shift(); let bl; try{bl=await loadText(s);}catch(e){continue;} if(tokRef&&tokRef.v!==tok) return; fn(s,bl); } };
+  await Promise.all(Array.from({length:12},work));
+  return !(tokRef&&tokRef.v!==tok);
 }
-async function showContext(title,matcher,sids,inPanel){
-  const tok=++CTX_TOKEN;
-  if(!inPanel){ $('ctx-title').textContent=title; $('ctx-sub').textContent=''; $('ctx-body').innerHTML='<div id="ctx-list"></div>'; openCtx(); }
-  const list=$('ctx-list'); list.innerHTML='<div class="spin"></div>';
-  let html='', total=0; const LIMIT=300;
-  for(const sid of sids){
-    let blocks; try{blocks=await loadText(sid);}catch(e){continue;}
-    if(tok!==CTX_TOKEN) return;
-    let head=false;
-    for(const [,txt] of blocks){
-      const ranges=matcher(txt); if(!ranges.length) continue;
-      total+=ranges.length; if(total-ranges.length>=LIMIT) continue;
-      if(!head){html+=`<div class="src">${esc(BOOKS[SECS[sid].b].name)} · ${esc(SECS[sid].t)}</div>`;head=true;}
-      html+=`<p class="ex">${snippet(txt,ranges)}</p>`;
+
+// =================== görünümler ===================
+let VIEW='nadide', NAVV='nadide';
+const SCROLL={};
+const TITLES={nadide:'Nâdide Kelimeler',word:'Kelime',bolumler:'Kitaplar ve Bölümler',book:'Kitaplar ve Bölümler',kunye:'Bölüm Künyesi',defter:'Defterim'};
+function show(v,state,push){
+  SCROLL[VIEW+(VIEW==='word'||VIEW==='kunye'||VIEW==='book'?'':'')]=window.scrollY;
+  const prev=VIEW; VIEW=v;
+  if(['nadide','bolumler','defter'].includes(v)) NAVV=v; else if(v==='book'||v==='kunye') NAVV='bolumler';
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===NAVV));
+  $('vtitle').textContent=TITLES[v];
+  if(push!==false) try{history.pushState(Object.assign({v},state||{}),'');}catch(e){}
+  const keep=['nadide','bolumler','defter'].includes(v)&&prev!==v;
+  requestAnimationFrame(()=>window.scrollTo(0,keep?(SCROLL[v]||0):0));
+}
+window.addEventListener('popstate',e=>{
+  const s=e.state||{v:'nadide'};
+  if(s.v==='word'){ if(s.t){ const i=termIndex(s.t); if(i>=0) {CUR={kind:'term',i,ctx:s.ctx||null}; renderWord();} } else if(s.raw){ CUR={kind:'phrase',raw:s.raw}; renderWord(); } }
+  else if(s.v==='kunye') renderKunye(s.s);
+  else if(s.v==='book') renderBook(s.b);
+  else if(s.v==='defter') renderDefter();
+  show(s.v,null,false);
+});
+
+// =================== NÂDİDE KELİMELER ===================
+let O={res:[],shown:0,tgt:null,sort:'cnt'};
+const filterText=()=>$('q').value.trim();
+let MEAS=null;
+function autosize(){
+  if(!MEAS){MEAS=document.createElement('span');MEAS.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:600 25px var(--serif)';document.body.appendChild(MEAS);}
+  document.querySelectorAll('.sentence select').forEach(s=>{ MEAS.style.fontSize=getComputedStyle(s).fontSize; MEAS.textContent=s.options[s.selectedIndex]?s.options[s.selectedIndex].text:''; s.style.width=(MEAS.offsetWidth+52)+'px'; });
+}
+window.addEventListener('resize',debounce(autosize,100));
+function fillSec(){
+  const b=+$('o-book').value;
+  $('o-ki').textContent=b<0?'içinde':'kitabının';
+  document.querySelectorAll('.o-one').forEach(e=>e.hidden=b<0);
+  document.querySelectorAll('.o-all').forEach(e=>e.hidden=b>=0);
+  if(b<0){ $('o-sec').innerHTML='<option value="-1">yalnız tek bir kitapta</option>'; return fillRef(); }
+  $('o-sec').innerHTML='<option value="-1">tamamında</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)} bölümünde</option>`).join('');
+  fillRef();
+}
+function fillRef(){
+  const b=+$('o-book').value, s=+$('o-sec').value, cur=$('o-ref').value;
+  $('o-ref').innerHTML = b<0 ? '<option value="all">başka hiçbir kitapta</option>' : s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
+    : `<option value="all">külliyatın başka hiçbir yerinde</option><option value="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</option>`;
+  if(s>=0 && cur==='book') $('o-ref').value='book';
+}
+function computeOzgu(){
+  const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value, N=SECS.length;
+  autosize();
+  if(kind==='g'&&!GROUPS_READY){ O.res=[]; $('o-count').textContent='…'; $('o-text').textContent='Kelime grupları yükleniyor, birkaç saniye sürer…'; $('o-list').innerHTML='<div class="spin"></div>'; $('o-more').innerHTML=''; return; }
+  const raw=filterText(), fl=fold(raw); buildFold();
+  const tgt=new Uint8Array(N), res=[];
+  if(b<0){ // tüm kitaplar: yalnız bir kitapta geçenler
+    tgt.fill(1);
+    for(let i=0;i<TERMS.length;i++){
+      const nw=NW[i]; if(kind==='w'?nw!==0:nw<2) continue;
+      let bk=-1, tc=0, ok=true;
+      for(let p=POFF[i],e=POFF[i+1];p<e;p++){ const xb=SECS[PSID[p]].b; if(bk<0) bk=xb; else if(bk!==xb){ok=false;break;} tc+=PCNT[p]; }
+      if(!ok||bk<0) continue;
+      if(kind==='g' && tc<2) continue;
+      if(fl && FOLD[i].indexOf(fl)<0) continue;
+      res.push([i,tc,bk]);
+    }
+  } else {
+    const inref=new Uint8Array(N);
+    if(s<0) BOOKS[b].sections.forEach(id=>tgt[id]=1); else tgt[s]=1;
+    if(ref==='book') BOOKS[b].sections.forEach(id=>inref[id]=1); else inref.fill(1);
+    for(let i=0;i<TERMS.length;i++){
+      const nw=NW[i]; if(kind==='w'?nw!==0:nw<2) continue;
+      let tc=0, ok=true;
+      for(let p=POFF[i],e=POFF[i+1];p<e;p++){ const sd=PSID[p]; if(tgt[sd]) tc+=PCNT[p]; else if(inref[sd]){ok=false;break;} }
+      if(!ok||!tc) continue;
+      if(kind==='g' && tc<2 && TOT[i]<2) continue;
+      if(fl && FOLD[i].indexOf(fl)<0) continue;
+      res.push([i,tc]);
     }
   }
-  if(tok!==CTX_TOKEN) return;
-  if(!inPanel) $('ctx-sub').textContent=total?`${fmt(total)} geçiş${total>LIMIT?' · ilk '+LIMIT+' tanesi gösteriliyor':''}`:'';
-  else if(total>LIMIT) html=`<p class="lead" style="margin-top:14px">İlk ${LIMIT} geçiş gösteriliyor.</p>`+html;
-  list.innerHTML=html||'<div class="empty">Metinde bulunamadı.</div>';
+  if(O.sort==='cnt') res.sort((a,c)=>c[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
+  else res.sort((a,c)=>TERMS[a[0]].localeCompare(TERMS[c[0]],'tr'));
+  O.res=res; O.shown=0; O.tgt=tgt; O.whole=s<0||b<0; O.all=b<0;
+  const kw=kind==='w'?'kelime':'kelime grubu';
+  $('o-count').textContent=fmt(res.length);
+  if(b<0) $('o-text').innerHTML=`${kw} külliyatta <b>yalnız tek bir kitapta</b> geçiyor.`;
+  else { const where=s<0?BOOKS[b].name:SECS[s].t;
+    const other=ref==='book'?`${sfx(BOOKS[b].name,'in')} diğer bölümlerinde`:(s<0?'külliyatın diğer kitaplarında':'külliyatın başka hiçbir yerinde');
+    $('o-text').innerHTML=`${kw} <b>${esc(sfx(where,'de'))}</b> geçiyor, ${other} geçmiyor.`; }
+  if(fl) $('o-text').innerHTML+=` <span style="color:var(--faint)">· “${esc(raw)}” araması</span>`;
+  $('o-list').innerHTML='';
+  if(!res.length&&fl) notInList(raw,kind);
+  else if(!res.length) $('o-list').innerHTML=`<div class="empty"><div class="em">—</div>Bu seçime uyan ${kw} bulunamadı.${s>=0&&ref==='all'?`<br>Karşılaştırmayı “${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde” yapmayı deneyin.`:''}</div>`;
+  moreOzgu();
 }
-const termMatcher=i=>{const qs=qOf(i);return txt=>{let r=[];for(const q of qs) r=r.concat(findInBlock(txt,q));return r.sort((a,b)=>a[0]-b[0]);};};
-
-// =================== KELİME ARA ===================
-let SUG=[], SUGI=-1, SEARCH_TOKEN=0, HISTMODE=false;
-// arama geçmişi (bu tarayıcıda saklanır, en yeni başta, en çok 100)
-const HKEY='nadide-gecmis', HMAX=100;
-function histGet(){ try{ const a=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-function histAdd(s){ s=s.trim(); if(!s) return; const f=fold(s);
-  const a=[s,...histGet().filter(x=>fold(x)!==f)].slice(0,HMAX);
-  try{ localStorage.setItem(HKEY,JSON.stringify(a)); }catch(e){} }
-function showHist(){
-  const box=$('a-sugg'), h=histGet(); HISTMODE=true; SUG=h; SUGI=-1;
-  box.classList.add('hist');
-  box.innerHTML=h.length
-    ? `<div class="hh">Son aramalar · ${h.length} <button type="button" id="a-histclr">Geçmişi temizle</button></div>`+h.map((s,k)=>`<div class="hi" data-k="${k}"><b>${esc(s)}</b></div>`).join('')
-    : '<div class="hh">Henüz arama geçmişi yok</div>';
-  box.classList.add('on');
-  const c=$('a-histclr'); if(c) c.onmousedown=e=>{e.preventDefault(); try{localStorage.removeItem(HKEY);}catch(x){} showHist();};
-}
-function suggest(){
-  const raw=$('a-q').value.trim(); const box=$('a-sugg');
-  HISTMODE=false; box.classList.remove('hist');
-  if(!raw){ SEARCH_TOKEN++; $('a-res').classList.add('hidden'); showHist(); return; }
-  if(raw.length<2){box.classList.remove('on');return;}
-  buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
-  const out=[];
-  for(let i=0;i<TERMS.length;i++){ const nw=NW[i]; if(words===1?nw!==0:nw!==words) continue; if(FOLD[i].startsWith(q)) out.push(i); }
-  out.sort((a,b)=>TOT[b]-TOT[a]); SUG=out.slice(0,8); SUGI=-1;
-  if(!SUG.length){box.classList.remove('on');return;}
-  box.innerHTML=SUG.map((i,k)=>`<div data-k="${k}"><b>${esc(TERMS[i])}</b><span>${fmt(TOT[i])} kez</span></div>`).join('');
-  box.classList.add('on');
-}
-function pickSug(k){
-  if(HISTMODE){ $('a-q').value=SUG[k]; return runSearch(); }
-  $('a-q').value=TERMS[SUG[k]]; $('a-sugg').classList.remove('on'); histAdd(TERMS[SUG[k]]); showTerm(SUG[k]); }
-function runSearch(){
-  const raw=$('a-q').value.trim(); $('a-sugg').classList.remove('on'); HISTMODE=false; if(!raw) return;
-  histAdd(raw); SEARCH_TOKEN++; buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length;
-  let hit=-1;
+// aranan kelime listede yoksa: külliyatta nerelerde geçtiği aynı yerde açılır
+function resolve(raw,kind){
+  buildFold(); const q=fold(raw).replace(/\s+/g,' '); const words=q.split(' ').length; let hit=-1;
   if(words===1){ for(let i=0;i<TERMS.length;i++) if(NW[i]===0&&FOLD[i]===q){hit=i;break;} if(hit<0&&FORM2ROOT.has(q)) hit=FORM2ROOT.get(q); }
-  else if(words<=3){ for(let i=0;i<TERMS.length;i++) if(NW[i]===words&&FOLD[i]===q){hit=i;break;} }
-  if(hit>=0) return showTerm(hit);
-  if(words>=2) return fullText(raw);
-  // bulunamadı: benzerleri öner
-  const sim=[]; for(let i=0;i<TERMS.length;i++) if(NW[i]===0&&FOLD[i].startsWith(q.slice(0,Math.max(3,q.length-2)))) sim.push(i);
-  sim.sort((a,b)=>TOT[b]-TOT[a]);
-  $('a-res').classList.remove('hidden'); $('a-word').textContent=raw; $('a-forms').innerHTML=''; $('a-books').innerHTML='';
-  $('a-text').innerHTML='Külliyatta bulunamadı.'+(sim.length?' Bunu mu demek istediniz?<div class="forms">'+sim.slice(0,10).map(i=>`<button class="ghost" style="margin:3px" data-t="${i}">${esc(TERMS[i])}</button>`).join('')+'</div>':'');
+  else { for(let i=0;i<TERMS.length;i++) if(NW[i]===words&&FOLD[i]===q){hit=i;break;} }
+  return {hit,words};
 }
-function showTerm(i){
-  const per=new Float64Array(SECS.length); for(let p=POFF[i];p<POFF[i+1];p++) per[PSID[p]]+=PCNT[p];
-  const f=NW[i]===0?formsOf(i):[];
-  $('a-forms').innerHTML=f.length>1?`<div class="lead" style="margin:0 0 4px">Bu kelimenin külliyatta geçen ${f.length} yazılışı:</div>`+f.slice(0,40).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(f.length>40?` <span class="chip">+${f.length-40}</span>`:''):'';
-  renderBooks(TERMS[i],per,termMatcher(i));
-}
-async function fullText(raw){
-  const fq=raw.split(/\s+/).map(fold).filter(Boolean);
-  $('a-res').classList.remove('hidden'); $('a-word').textContent=raw; $('a-forms').innerHTML=''; $('a-books').innerHTML='';
-  const per=new Float64Array(SECS.length);
-  // dizinden aday bölümler: her kelimenin kökünün geçtiği bölümlerin kesişimi
-  let cand=null;
-  for(const w of new Set(fq)){
-    if(!FORM2ROOT.has(w)) continue;           // dizinde yoksa bu kelimeyle süzme
-    const i=FORM2ROOT.get(w), set=new Set();
-    for(let p=POFF[i];p<POFF[i+1];p++) set.add(PSID[p]);
-    cand=cand?new Set([...cand].filter(s=>set.has(s))):set;
+let NIL_TOKEN={v:0};
+async function notInList(raw,kind){
+  const {hit,words}=resolve(raw,kind), el=$('o-list');
+  const tok=++NIL_TOKEN.v;
+  if(hit>=0){
+    const per=new Float64Array(SECS.length); for(let p=POFF[hit];p<POFF[hit+1];p++) per[PSID[p]]+=PCNT[p];
+    const d=bookDist(hit);
+    el.innerHTML=`<div class="badgeN" style="margin:4px 0 14px">“<b>${esc(TERMS[hit])}</b>” bu listede yok · külliyatta <b class="tnum">${fmt(TOT[hit])}</b> kez, <b class="tnum">${d.length}</b> kitapta geçiyor. <button class="lnk" data-open="${hit}">Kelime sayfasını aç ›</button></div><div id="nil-places"></div>`;
+    renderPlaces($('nil-places'),per,termMatcher(hit),{term:hit});
+  } else if(words>=2){
+    el.innerHTML='<div class="spin"></div>';
+    const r=await phrasePer(raw,{v:0});
+    if(tok!==NIL_TOKEN.v) return;
+    const tot=r.per.reduce((a,b)=>a+b,0);
+    if(!tot){ el.innerHTML=`<div class="empty"><div class="em">—</div>“${esc(raw)}” külliyatta bulunamadı.</div>`; return; }
+    el.innerHTML=`<div class="badgeN" style="margin:4px 0 14px">“<b>${esc(raw)}</b>” bu listede yok · külliyatta <b class="tnum">${fmt(tot)}</b> kez geçiyor.</div><div id="nil-places"></div>`;
+    renderPlaces($('nil-places'),r.per,r.matcher,{});
+  } else {
+    el.innerHTML=`<div class="empty"><div class="em">—</div>“${esc(raw)}” ile başlayan ya da onu içeren bir ${kind==='w'?'kelime':'kelime grubu'} bu listede yok.<br>Tam kelimeyi yazarsanız külliyatta nerelerde geçtiği burada açılır.</div>`;
   }
-  const list=cand?[...cand].sort((a,b)=>a-b):SECS.map((_,s)=>s);
-  let done=0; const tok=++SEARCH_TOKEN;
-  // bölümleri aynı anda 12'şer indir
-  const work=async()=>{ while(list.length){ const s=list.shift();
-    const blocks=await loadText(s); if(tok!==SEARCH_TOKEN) return;
-    for(const [,txt] of blocks) per[s]+=findFolded(txt,fq).length;
-    if(++done%10===0) $('a-text').textContent=`Metin taranıyor… ${done} bölüm`; } };
-  await Promise.all(Array.from({length:12},work));
-  if(tok!==SEARCH_TOKEN) return;
-  renderBooks(raw,per,txt=>findFolded(txt,fq));
 }
-function renderBooks(label,per,matcher){
-  $('a-res').classList.remove('hidden'); $('a-word').textContent=label;
+function moreOzgu(){
+  const end=Math.min(O.res.length,O.shown+300); let h='';
+  for(let k=O.shown;k<end;k++){
+    const [i,c,bk]=O.res[k]; const meta=[];
+    if(O.all) meta.push(`<b>${esc(BOOKS[bk].name)}</b>`);
+    if(NW[i]===0){const f=formsOf(i); if(f.length>1) meta.push(`<span>${f.length} yazılış: ${esc(f.slice(0,8).join(', '))}${f.length>8?'…':''}</span>`);}
+    if(O.whole) meta.push(`<span>${esc(secList(i,O.tgt).join(', '))}</span>`);
+    let also='';
+    if(TOT[i]>c){ const d=bookDist(i);
+      also=`<div class="also">Külliyatta toplam <b>${fmt(TOT[i])}</b> kez: `+d.slice(0,5).map(([b,n])=>`${esc(BOOKS[b].name)} ${n} <em>(${pct(n,TOT[i])})</em>`).join(' · ')+(d.length>5?` · +${d.length-5} kitap`:'')+'</div>'; }
+    const on=defHas(TERMS[i]);
+    h+=`<div class="item" data-i="${i}"><div class="no tnum">${k+1}</div><div class="w">${esc(TERMS[i])}</div><div class="cnt tnum">${c} kez</div><button class="star${on?' on':''}" data-star="${i}" title="${on?'Defterden çıkar':'Defterime ekle'}">${on?'★':'☆'}</button>${meta.length?`<div class="meta">${meta.map(x=>x.startsWith('<span')?x:'<span>'+x+'</span>').join('')}</div>`:''}${also}</div>`;
+  }
+  $('o-list').insertAdjacentHTML('beforeend',h); O.shown=end;
+  $('o-more').innerHTML=O.shown<O.res.length?`<button class="ghost" id="o-morebtn">Daha fazla göster · ${fmt(O.res.length-O.shown)} kaldı</button>`:'';
+  const mb=$('o-morebtn'); if(mb) mb.onclick=moreOzgu;
+}
+const ctxSids=i=>{ const a=[]; for(let p=POFF[i];p<POFF[i+1];p++) if(O.tgt&&O.tgt[PSID[p]]) a.push(PSID[p]); return a; };
+function csvOzgu(){
+  const rows=[O.all?['Kelime','Geçiş','Kitap','Yazılışlar','Bölümler']:['Kelime','Geçiş','Yazılışlar','Bölümler']];
+  for(const [i,c,bk] of O.res) rows.push(O.all?[TERMS[i],c,BOOKS[bk].name,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]:[TERMS[i],c,NW[i]===0?formsOf(i).join(', '):'',secList(i,O.tgt).join('; ')]);
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  let framed=true; try{framed=window.self!==window.top;}catch(e){}
+  if(framed){
+    const tsv=rows.map(r=>r.map(x=>String(x).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+    const btn=$('o-csv'), old=btn.innerHTML, done=t=>{btn.textContent=t;setTimeout(()=>btn.innerHTML=old,1800);};
+    navigator.clipboard.writeText(tsv).then(()=>done('Panoya kopyalandı ✓'),()=>done('Kopyalanamadı')); return;
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const s=+$('o-sec').value, bb=+$('o-book').value; a.download='nadide-'+(bb<0?'tum-kitaplar':s<0?BOOKS[bb].name:SECS[s].t).replace(/[^\wçğıöşüâîûÇĞİÖŞÜ-]+/g,'_')+'.csv'; a.click();
+}
+
+// =================== YERLER (kitap › bölüm › cümle) ===================
+function renderPlaces(el,per,matcher,opt){
+  opt=opt||{};
   let total=0,max=0; const bk=BOOKS.map(()=>0);
   for(let s=0;s<per.length;s++){total+=per[s];bk[SECS[s].b]+=per[s];}
   bk.forEach(v=>max=Math.max(max,v)); const nb=bk.filter(v=>v>0).length;
-  $('a-text').innerHTML=total?`Külliyatta <b>${fmt(total)}</b> kez, <b>${nb}</b> kitapta geçiyor.`:'Külliyatta bulunamadı.';
-  let h='';
-  BOOKS.forEach((b,bi)=>{ if(!bk[bi]) return;
-    h+=`<div class="bk" data-b="${bi}"><div class="nm">${esc(b.name)}</div><div class="num">${fmt(bk[bi])} <em style="font-style:normal;color:var(--gold)">${pct(bk[bi],total)}</em></div><div class="bar" style="width:${Math.max(3,100*bk[bi]/max)}%"></div></div><div class="secs" id="bs-${bi}">`;
-    b.sections.forEach(s=>{ if(per[s]) h+=`<div class="sc" data-s="${s}"><div>${esc(SECS[s].t)}</div><div class="num">${fmt(per[s])}</div><div class="bar" style="width:${Math.max(3,100*per[s]/max)}%"></div></div>`; });
+  let h='<div class="places">';
+  BOOKS.map((b,bi)=>[bi,bk[bi]]).filter(x=>x[1]>0).sort((a,c)=>c[1]-a[1]).forEach(([bi,n])=>{
+    h+=`<div class="bk" data-b="${bi}"><div class="nm">${esc(BOOKS[bi].name)}</div><div class="num">${fmt(n)} kez<em>${pct(n,total)}</em></div><div class="bar" style="width:${Math.max(3,100*n/max)}%"></div></div><div class="secs" hidden>`;
+    BOOKS[bi].sections.forEach(s=>{ if(per[s]) h+=`<div class="sc" data-s="${s}"><div>${esc(SECS[s].t)}</div><div class="num">${fmt(per[s])} kez</div><div class="bar" style="width:${Math.max(3,100*per[s]/max)}%"></div></div><div class="pas" hidden></div>`; });
     h+='</div>';
   });
-  $('a-books').innerHTML=h;
-  $('a-books').onclick=e=>{
-    const bkr=e.target.closest('.bk'), sc=e.target.closest('.sc');
-    if(bkr){bkr.classList.toggle('open');$('bs-'+bkr.dataset.b).classList.toggle('on');}
-    else if(sc){showContext(label,matcher,[+sc.dataset.s]);}
+  el.innerHTML=h+'</div>';
+  el.onclick=e=>{
+    const b=e.target.closest('.bk'), sc=e.target.closest('.sc'), k=e.target.closest('[data-kunye]');
+    if(k){ openKunye(+k.dataset.kunye); return; }
+    if(b){ b.classList.toggle('open'); b.nextElementSibling.hidden=!b.classList.contains('open'); return; }
+    if(sc){ const box=sc.nextElementSibling; sc.classList.toggle('open'); box.hidden=!sc.classList.contains('open');
+      if(!box.hidden&&!box.dataset.done){ box.dataset.done=1; const sid=+sc.dataset.s;
+        box.innerHTML=`<div class="acts"><button class="lnk" data-kunye="${sid}">${esc(SECS[sid].t)} künyesi ›</button></div><div class="pl"></div>`;
+        showPassages(box.querySelector('.pl'),matcher,[sid]); } }
   };
-  if(nb===1){const only=bk.findIndex(v=>v>0); $('a-books').querySelector('.bk').classList.add('open'); $('bs-'+only).classList.add('on');}
+  if(nb===1){ const f=el.querySelector('.bk'); f.classList.add('open'); f.nextElementSibling.hidden=false; }
+}
+async function showPassages(el,matcher,sids,limit){
+  el.innerHTML='<div class="spin"></div>'; limit=limit||200;
+  let html='', total=0;
+  for(const sid of sids){
+    let blocks; try{blocks=await loadText(sid);}catch(e){continue;}
+    for(const [,txt] of blocks){ const r=matcher(txt); if(!r.length) continue; total+=r.length; if(total-r.length>=limit) continue; html+=`<p class="ex">${snippet(txt,r)}</p>`; }
+  }
+  el.innerHTML=(total>limit?`<p class="lead">İlk ${limit} geçiş gösteriliyor (toplam ${fmt(total)}).</p>`:'')+(html||'<div class="empty">Metinde bulunamadı.</div>');
+}
+let SEARCH_TOKEN={v:0};
+async function phrasePer(raw,tokRef){
+  buildFold(); const fq=raw.split(/\s+/).map(fold).filter(Boolean);
+  const per=new Float64Array(SECS.length);
+  let cand=null;
+  for(const w of new Set(fq)){ if(!FORM2ROOT.has(w)) continue; const i=FORM2ROOT.get(w), set=new Set(secsOf(i)); cand=cand?new Set([...cand].filter(s=>set.has(s))):set; }
+  const list=cand?[...cand].sort((a,b)=>a-b):SECS.map((_,s)=>s);
+  await forSections(list,(s,bl)=>{ for(const [,txt] of bl) per[s]+=findFolded(txt,fq).length; },tokRef);
+  return {per,matcher:txt=>findFolded(txt,fq),fq};
+}
+
+// =================== KELİME SAYFASI ===================
+let CUR=null; // {kind:'term',i,ctx} | {kind:'phrase',raw}
+function openTerm(i,ctx){ histAdd(TERMS[i]); CUR={kind:'term',i,ctx:ctx&&ctx.length?ctx:null}; renderWord(); show('word',{t:TERMS[i],ctx:CUR.ctx}); }
+function openPhrase(raw){ histAdd(raw); CUR={kind:'phrase',raw}; renderWord(); show('word',{raw}); }
+async function renderWord(){
+  const c=$('w-card'); const tok=++SEARCH_TOKEN.v;
+  let label, per, matcher, i=-1;
+  if(CUR.kind==='term'){ i=CUR.i; label=TERMS[i]; per=new Float64Array(SECS.length); for(let p=POFF[i];p<POFF[i+1];p++) per[PSID[p]]+=PCNT[p]; matcher=termMatcher(i); }
+  else label=CUR.raw;
+  const on=defHas(label);
+  c.innerHTML=`<button class="back" onclick="history.back()">← Geri</button>
+    <div class="whead"><div class="grow"><p class="eyebrow">${CUR.kind==='term'?(NW[i]===0?'Kelime · kökü':'Kelime grubu'):'İfade araması'}</p><h2>${esc(label)}</h2><div class="wsub" id="w-sub"></div></div>
+    <button class="starbtn${on?' on':''}" id="w-star">${on?'★ Defterimde':'☆ Defterime ekle'}</button></div>
+    <div id="w-badge"></div><div id="w-forms" style="margin-top:12px"></div>
+    <div class="tabs"><button class="on" data-t="yer">Geçtiği yerler</button><button data-t="kom">Yanındaki kelimeler</button></div>
+    <div id="w-yer"><div class="spin"></div></div><div id="w-kom" hidden></div>`;
+  if(CUR.kind==='phrase'){ const r=await phrasePer(CUR.raw,SEARCH_TOKEN); if(tok!==SEARCH_TOKEN.v) return; per=r.per; matcher=r.matcher; }
+  CUR.per=per; CUR.matcher=matcher;
+  let total=0, nsec=0; const bks=new Set(); for(let s=0;s<per.length;s++) if(per[s]){total+=per[s];nsec++;bks.add(SECS[s].b);}
+  $('w-sub').innerHTML=total?`Külliyatta <b class="tnum">${fmt(total)}</b> kez · <b class="tnum">${bks.size}</b> kitapta · <b class="tnum">${nsec}</b> bölümde geçiyor.`:'Külliyatta bulunamadı.';
+  if(total&&bks.size===1){ const b=[...bks][0]; $('w-badge').innerHTML=`<div class="badgeN">✦ <span><b>Nâdide</b> · külliyatta yalnız <b>${esc(BOOKS[b].name)}</b> ${nsec===1?`kitabının <b>${esc(SECS[per.findIndex(x=>x>0)].t)}</b> bölümünde`:'kitabında'} geçiyor.</span></div>`; }
+  if(i>=0&&NW[i]===0){ const f=formsOf(i); if(f.length>1) $('w-forms').innerHTML=`<span class="lead" style="margin-right:6px">${f.length} yazılış:</span>`+f.slice(0,40).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(f.length>40?`<span class="chip">+${f.length-40}</span>`:''); }
+  if(total) renderPlaces($('w-yer'),per,matcher,{term:i}); else $('w-yer').innerHTML='<div class="empty"><div class="em">—</div>Bu ifade külliyatta geçmiyor.</div>';
+  $('w-star').onclick=()=>{ const sids=CUR.ctx||[...per.keys()].filter(s=>per[s]>0); defToggle(label,CUR.kind==='term'?'t':'p',sids); const o=defHas(label); $('w-star').classList.toggle('on',o); $('w-star').textContent=o?'★ Defterimde':'☆ Defterime ekle'; };
+  c.querySelector('.tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+    c.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    $('w-yer').hidden=b.dataset.t!=='yer'; $('w-kom').hidden=b.dataset.t!=='kom';
+    if(b.dataset.t==='kom'&&!$('w-kom').dataset.done){ $('w-kom').dataset.done=1; buildKom(); } };
+}
+function notFound(raw){
+  buildFold(); const q=fold(raw);
+  const sim=[]; for(let i=0;i<TERMS.length;i++) if(NW[i]===0&&FOLD[i].startsWith(q.slice(0,Math.max(3,q.length-2)))) sim.push(i);
+  sim.sort((a,b)=>TOT[b]-TOT[a]);
+  CUR=null; const c=$('w-card');
+  c.innerHTML=`<button class="back" onclick="history.back()">← Geri</button><div class="empty"><div class="em">“${esc(raw)}”</div>Külliyatta bulunamadı.${sim.length?'<br>Bunu mu demek istediniz?<div style="margin-top:10px">'+sim.slice(0,12).map(i=>`<button class="ghost" style="margin:3px" data-open="${i}">${esc(TERMS[i])}</button>`).join('')+'</div>':''}</div>`;
+  show('word',{raw});
+}
+
+// =================== YANINDAKİ KELİMELER ===================
+function buildKom(){
+  const per=CUR.per, el=$('w-kom'); const bks=[...new Set([...per.keys()].filter(s=>per[s]>0).map(s=>SECS[s].b))];
+  let defB=-1; if(CUR.ctx){ const bb=new Set(CUR.ctx.map(s=>SECS[s].b)); if(bb.size===1) defB=[...bb][0]; }
+  el.innerHTML=`<div class="kctl">
+    <label>Kapsam <select id="k-scope"><option value="-1">Tüm külliyat</option>${bks.sort((a,b)=>a-b).map(b=>`<option value="${b}"${b===defB?' selected':''}>${esc(BOOKS[b].name)}</option>`).join('')}</select></label>
+    <label>Yakınlık <select id="k-win"><option value="s">Aynı cümlede</option><option value="2">Hemen yanında (±2 kelime)</option><option value="5">Yakınında (±5 kelime)</option><option value="10">Çevresinde (±10 kelime)</option></select></label>
+    <label class="chk"><input type="checkbox" id="k-stop" checked> Bağlaç ve yardımcı kelimeleri gizle</label></div><div id="k-res"></div>`;
+  const run=()=>computeKom(+$('k-scope').value,$('k-win').value,$('k-stop').checked);
+  $('k-scope').onchange=run; $('k-win').onchange=run; $('k-stop').onchange=run; run();
+}
+let KOM_TOKEN={v:0}, KOM=null;
+async function computeKom(scope,win,hideStop){
+  const el=$('k-res'); el.innerHTML='<div class="spin"></div><p class="lead" style="text-align:center" id="k-prog"></p>';
+  buildFold(); const tok=++KOM_TOKEN.v;
+  const per=CUR.per, matcher=CUR.matcher, self=CUR.kind==='term'?CUR.i:-1;
+  const sids=[...per.keys()].filter(s=>per[s]>0&&(scope<0||SECS[s].b===scope));
+  const cnt=new Map(), ex=new Map(); let occ=0, done=0; const W=win==='s'?0:+win;
+  const ok=await forSections(sids,(sid,blocks)=>{
+    for(const [,txt] of blocks){
+      const ranges=matcher(txt); if(!ranges.length) continue;
+      const toks=[]; TOKEN_RE.lastIndex=0; let m, sent=0, prevEnd=0;
+      while((m=TOKEN_RE.exec(txt))){ if(SENT_RE.test(txt.slice(prevEnd,m.index))) sent++; prevEnd=m.index+m[0].length; toks.push([m.index,prevEnd,sent]); }
+      let ptr=0;
+      for(const r of ranges){
+        while(ptr<toks.length&&toks[ptr][0]<r[0]) ptr++;
+        let a=-1,b=-1; for(let k=ptr;k<toks.length&&toks[k][1]<=r[1];k++){ if(a<0)a=k; b=k; }
+        if(a<0) continue; occ++;
+        let lo,hi; if(W){lo=Math.max(0,a-W);hi=Math.min(toks.length-1,b+W);} else {lo=a;while(lo>0&&toks[lo-1][2]===toks[a][2])lo--; hi=b;while(hi<toks.length-1&&toks[hi+1][2]===toks[b][2])hi++;}
+        const seen=new Set();
+        for(let k=lo;k<=hi;k++){ if(k>=a&&k<=b) continue;
+          const ri=rootOf(txt.slice(toks[k][0],toks[k][1])); if(ri<0||ri===self||seen.has(ri)) continue;
+          if(hideStop&&STOPI[ri]) continue; seen.add(ri);
+          cnt.set(ri,(cnt.get(ri)||0)+1);
+          let e=ex.get(ri); if(!e){e=[];ex.set(ri,e);} if(e.length<40) e.push([sid,txt,r,[toks[k][0],toks[k][1]]]);
+        }
+      }
+    }
+    if(++done%10===0&&$('k-prog')) $('k-prog').textContent=`${done}/${sids.length} bölüm tarandı`;
+  },KOM_TOKEN);
+  if(!ok||tok!==KOM_TOKEN.v) return;
+  const top=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[b[0]],'tr')).slice(0,80);
+  KOM={ex};
+  const lbl=CUR.kind==='term'?TERMS[CUR.i]:CUR.raw, where=scope<0?'külliyatta':esc(sfx(BOOKS[scope].name,'de'));
+  const wl={s:'aynı cümlesinde','2':'hemen yanında (±2 kelime)','5':'yakınında (±5 kelime)','10':'çevresinde (±10 kelime)'}[win];
+  if(!top.length){ el.innerHTML=`<div class="empty">Bu ayarla birlikte geçen kelime bulunamadı.</div>`; return; }
+  const max=top[0][1];
+  el.innerHTML=`<p class="ksum">“<b>${esc(lbl)}</b>” ${where} <b class="tnum">${fmt(occ)}</b> kez geçiyor. Bu geçişlerin ${wl} en sık geçen kelimeler (köküne göre):</p>
+    <div class="khead"><span></span><span>Kelime</span><span class="r">Birlikte</span><span class="r">Oran</span><span class="bc"></span></div>`+
+    top.map(([ri,n],k)=>`<div class="krow" data-r="${ri}"><div class="no tnum">${k+1}</div><div class="w">${esc(TERMS[ri])}</div><div class="num">${fmt(n)} kez</div><div class="pc">${pct(n,occ)}</div><div class="bar" style="width:${Math.max(3,100*n/max)}%"></div></div><div class="pas" hidden></div>`).join('')+
+    `<p class="lead" style="margin-top:12px">Oran: “${esc(lbl)}” kelimesinin geçtiği yerlerin yüzde kaçında bu kelimenin de bulunduğunu gösterir. Bir satıra dokununca ikisinin birlikte geçtiği cümleler açılır.</p>`;
+  el.onclick=e=>{ const g=e.target.closest('[data-open]'); if(g){openTerm(+g.dataset.open);return;}
+    const row=e.target.closest('.krow'); if(!row) return; const box=row.nextElementSibling; row.classList.toggle('open'); box.hidden=!row.classList.contains('open');
+    if(!box.hidden&&!box.dataset.done){ box.dataset.done=1; const ri=+row.dataset.r, list=KOM.ex.get(ri)||[];
+      let h=`<div class="acts"><button class="lnk" data-open="${ri}">“${esc(TERMS[ri])}” kelimesinin sayfası ›</button></div>`, last=-1;
+      for(const [sid,txt,r,nb] of list){ if(sid!==last){h+=`<div class="src">${esc(BOOKS[SECS[sid].b].name)} · ${esc(SECS[sid].t)}</div>`;last=sid;} h+=`<p class="ex">${snippet(txt,[r],[nb])}</p>`; }
+      if((cnt.get(ri)||0)>list.length) h+=`<p class="lead">İlk ${list.length} örnek gösteriliyor.</p>`;
+      box.innerHTML=h; } };
+}
+
+// =================== KİTAPLAR · BÖLÜM KÜNYESİ ===================
+let SECUNI=null, BOOKUNI=null;
+function buildUni(){ if(SECUNI) return; SECUNI=new Uint32Array(SECS.length); BOOKUNI=new Uint32Array(BOOKS.length);
+  for(let i=0;i<TERMS.length;i++){ if(NW[i]!==0) continue; const a=POFF[i],e=POFF[i+1]; if(e-a===1) SECUNI[PSID[a]]++;
+    let b=SECS[PSID[a]].b, one=true; for(let p=a+1;p<e;p++) if(SECS[PSID[p]].b!==b){one=false;break;} if(one) BOOKUNI[b]++; } }
+function renderShelf(){
+  $('shelf').innerHTML=BOOKS.map((b,i)=>coverHTML(i)).join('');
+  $('shelf').onclick=e=>{ const c=e.target.closest('.cover'); if(c) openBook(+c.dataset.b); };
+}
+function openBook(b){ renderBook(b); show('book',{b}); }
+function renderBook(b){
+  buildUni(); const B=BOOKS[b]; const words=B.sections.reduce((a,s)=>a+SECS[s].w,0);
+  $('book-card').innerHTML=`<div class="crumb"><button onclick="show('bolumler')">Kitaplar</button><i>›</i>${esc(B.name)}</div>
+    <div class="bookhead">${coverHTML(b)}<div><p class="eyebrow">Kitap</p><h3 class="sec" style="font-size:38px">${esc(B.name)}</h3>
+    <div class="kpis" style="min-width:min(520px,70vw)"><div class="kpi"><b>${fmt(B.sections.length)}</b><span>bölüm</span></div><div class="kpi"><b>${fmt(words)}</b><span>kelime</span></div><div class="kpi"><b>${fmt(BOOKUNI[b])}</b><span>yalnız bu kitapta geçen kelime</span></div></div>
+    <button class="btn" id="bk-nad">Bu kitabın nâdide kelimelerini listele</button></div></div>
+    <div class="divider"><i></i></div>
+    <div class="thead"><span></span><span>Bölüm</span><span class="r">Kelime</span><span class="r">Nâdide</span></div>`+
+    B.sections.map((s,k)=>`<div class="trow" data-s="${s}"><div class="no tnum">${k+1}</div><div class="t">${esc(SECS[s].t)}</div><div class="num">${fmt(SECS[s].w)}</div><div class="num">${fmt(SECUNI[s])}</div></div>`).join('')+
+    `<p class="lead" style="margin-top:12px">“Nâdide”: külliyatta yalnız o bölümde geçen kelime sayısı. Bir bölüme dokununca künyesi açılır.</p>`;
+  $('book-card').querySelector('.bookhead .cover').disabled=true;
+  $('bk-nad').onclick=()=>{ setSelection(b,-1); };
+  $('book-card').onclick=e=>{ const r=e.target.closest('.trow'); if(r) openKunye(+r.dataset.s); };
+}
+function setSelection(b,s){ $('o-book').value=String(b); fillSec(); if(s>=0){$('o-sec').value=String(s); fillRef();} $('q').value=''; syncClr(); computeOzgu(); show('nadide'); }
+function openKunye(sid){ renderKunye(sid); show('kunye',{s:sid}); }
+function renderKunye(sid){
+  buildUni(); buildFold(); const S=SECS[sid], B=BOOKS[S.b];
+  let distinct=0; const uni=[], bookOnly=[], top=[];
+  for(let i=0;i<TERMS.length;i++){ if(NW[i]!==0) continue; const a=POFF[i],e=POFF[i+1]; let c=0;
+    for(let p=a;p<e;p++) if(PSID[p]===sid){c=PCNT[p];break;}
+    if(!c) continue; distinct++;
+    if(e-a===1) uni.push([i,c]);
+    if(!STOPI[i]) top.push([i,c]); }
+  uni.sort((a,b)=>b[1]-a[1]||TERMS[a[0]].localeCompare(TERMS[b[0]],'tr')); top.sort((a,b)=>b[1]-a[1]);
+  const t40=top.slice(0,40), max=t40.length?t40[0][1]:1;
+  const k=B.sections.indexOf(sid), prev=B.sections[k-1], next=B.sections[k+1];
+  $('kunye-card').innerHTML=`<div class="crumb"><button onclick="show('bolumler')">Kitaplar</button><i>›</i><button data-book="${S.b}">${esc(B.name)}</button><i>›</i>${esc(S.t)}</div>
+    <p class="eyebrow">Bölüm künyesi</p><h3 class="sec" style="font-size:40px">${esc(S.t)}</h3><div class="lead" style="font-size:14px">${esc(B.name)} · ${k+1}. bölüm</div>
+    <div class="kpis"><div class="kpi"><b>${fmt(S.w)}</b><span>kelime</span></div><div class="kpi"><b>${fmt(distinct)}</b><span>farklı kök</span></div><div class="kpi"><b>${fmt(uni.length)}</b><span>nâdide kelime<br>(yalnız bu bölümde)</span></div><div class="kpi"><b>${pct(distinct?uni.length:0,distinct)}</b><span>nâdide oranı</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="ku-nad">Bu bölümün nâdide listesini aç</button>${prev!==undefined?`<button class="ghost" data-k="${prev}">‹ ${esc(SECS[prev].t)}</button>`:''}${next!==undefined?`<button class="ghost" data-k="${next}">${esc(SECS[next].t)} ›</button>`:''}</div>
+    <div class="divider"><i></i></div>
+    <h3 class="sec">En sık kelimeler</h3><p class="lead">Köküne göre sayılır: bir kelimenin bütün ekli hâlleri tek kelime olarak toplanır. Bağlaç, zamir ve sayılar gösterilmez.</p>
+    <div class="topw">${t40.map(([i,c],n)=>`<div class="tw" data-open="${i}"><span class="no tnum">${n+1}</span><span class="w">${esc(TERMS[i])}</span><span class="n tnum">${fmt(c)}</span><span class="b" style="width:${Math.max(4,100*c/max)}%"></span></div>`).join('')}</div>
+    <div class="divider"><i></i></div>
+    <h3 class="sec">Nâdide kelimeleri</h3><p class="lead">Külliyatın tamamında yalnız bu bölümde geçen kelimeler.</p>
+    ${uni.length?`<div class="topw">${uni.map(([i,c],n)=>`<div class="tw" data-open="${i}"><span class="no tnum">${n+1}</span><span class="w">${esc(TERMS[i])}</span><span class="n tnum">${c} kez</span></div>`).join('')}</div>`:'<div class="empty">Bu bölümde yalnız burada geçen kelime yok.</div>'}`;
+  $('kunye-card').onclick=e=>{ const o=e.target.closest('[data-open]'), kk=e.target.closest('[data-k]'), bb=e.target.closest('[data-book]');
+    if(o) openTerm(+o.dataset.open,[sid]); else if(kk) openKunye(+kk.dataset.k); else if(bb) openBook(+bb.dataset.book); };
+  $('ku-nad').onclick=()=>{ setSelection(S.b,sid); };
+}
+
+// =================== DEFTERİM ===================
+const DKEY='nadide-defter';
+let DEF=null, DV={mode:'folder',b:-1,s:-1};
+function defLoad(){ if(DEF) return DEF; try{ const a=JSON.parse(localStorage.getItem(DKEY)||'[]'); DEF=Array.isArray(a)?a:[]; }catch(e){ DEF=[]; } return DEF; }
+function defSave(){ try{ localStorage.setItem(DKEY,JSON.stringify(DEF)); }catch(e){} defBadge(); }
+const defHas=t=>defLoad().some(x=>x.t===t);
+function defToggle(t,k,sids){ defLoad(); const j=DEF.findIndex(x=>x.t===t); if(j>=0) DEF.splice(j,1); else DEF.unshift({t,k,s:sids,d:Date.now()}); defSave(); }
+function defBadge(){ const n=defLoad().length; for(const id of ['defcount','defcount2']){ const e=$(id); e.hidden=!n; e.textContent=n; } }
+function renderDefter(){
+  defLoad(); const c=$('defter-card');
+  const head=`<div class="reshead"><div class="big">${fmt(DEF.length)}</div><div class="restext">kelime defterinizde.</div>
+    <div class="seg" id="d-mode"><button data-m="folder" class="${DV.mode==='folder'?'on':''}">Klasör görünümü</button><button data-m="list" class="${DV.mode==='list'?'on':''}">Liste görünümü</button></div></div>`;
+  if(!DEF.length){ c.innerHTML=head+`<div class="empty"><div class="em">☆</div>Henüz kelime eklemediniz.<br>Listede ya da kelime sayfasında ☆ işaretine dokunarak kelime saklayabilirsiniz.</div>`; bindDef(); return; }
+  let body='';
+  if(DV.mode==='list'){
+    body=DEF.map(x=>{ const byB=new Map(); for(const s of x.s){ const b=SECS[s].b; if(!byB.has(b)) byB.set(b,[]); byB.get(b).push(SECS[s].t); }
+      const loc=[...byB.entries()].map(([b,ts])=>`<b>${esc(BOOKS[b].name)}</b>: ${esc(ts.slice(0,6).join(', '))}${ts.length>6?` +${ts.length-6}`:''}`).join(' · ');
+      return `<div class="drow" data-t="${esc(x.t)}"><div class="w">${esc(x.t)}</div><div class="n">${new Date(x.d).toLocaleDateString('tr-TR')}</div><button class="x" data-del="${esc(x.t)}" title="Defterden çıkar">×</button><div class="loc">${loc}</div></div>`; }).join('');
+  } else if(DV.b<0){
+    const byB=new Map(); DEF.forEach(x=>{ for(const b of new Set(x.s.map(s=>SECS[s].b))) byB.set(b,(byB.get(b)||0)+1); });
+    body=`<div class="folders">${[...byB.entries()].sort((a,b)=>a[0]-b[0]).map(([b,n])=>`<button class="folder" data-fb="${b}"><svg><use href="#i-folder"/></svg><b>${esc(BOOKS[b].name)}</b><span>${n} kelime</span></button>`).join('')}</div>`;
+  } else if(DV.s<0){
+    const byS=new Map(); DEF.forEach(x=>{ for(const s of x.s) if(SECS[s].b===DV.b) byS.set(s,(byS.get(s)||0)+1); });
+    body=`<div class="crumb"><button data-fb="-1">Defterim</button><i>›</i>${esc(BOOKS[DV.b].name)}</div><div class="folders">${[...byS.entries()].sort((a,b)=>a[0]-b[0]).map(([s,n])=>`<button class="folder" data-fs="${s}"><svg><use href="#i-folder"/></svg><b>${esc(SECS[s].t)}</b><span>${n} kelime</span></button>`).join('')}</div>`;
+  } else {
+    const items=DEF.filter(x=>x.s.includes(DV.s));
+    body=`<div class="crumb"><button data-fb="-1">Defterim</button><i>›</i><button data-fb="${DV.b}">${esc(BOOKS[DV.b].name)}</button><i>›</i>${esc(SECS[DV.s].t)}</div>`+
+      items.map(x=>{ const i=termIndex(x.t); const n=i>=0?cntIn(i,DV.s):0; return `<div class="drow" data-t="${esc(x.t)}" data-s="${DV.s}"><div class="w">${esc(x.t)}</div><div class="n">${n?n+' kez':''}</div><button class="x" data-del="${esc(x.t)}" title="Defterden çıkar">×</button><div class="loc">${esc(BOOKS[DV.b].name)} · ${esc(SECS[DV.s].t)}</div></div>`; }).join('')+
+      `<p style="margin-top:12px"><button class="lnk" data-kunye="${DV.s}">${esc(SECS[DV.s].t)} künyesi ›</button></p>`;
+  }
+  c.innerHTML=head+body; bindDef();
+}
+function bindDef(){
+  const c=$('defter-card');
+  c.onclick=e=>{
+    const m=e.target.closest('#d-mode button'); if(m){ DV.mode=m.dataset.m; DV.b=-1; DV.s=-1; renderDefter(); return; }
+    const d=e.target.closest('[data-del]'); if(d){ e.stopPropagation(); defToggle(d.dataset.del); renderDefter(); refreshStars(); return; }
+    const fb=e.target.closest('[data-fb]'); if(fb){ DV.b=+fb.dataset.fb; DV.s=-1; renderDefter(); window.scrollTo(0,0); return; }
+    const fs=e.target.closest('[data-fs]'); if(fs){ DV.s=+fs.dataset.fs; renderDefter(); window.scrollTo(0,0); return; }
+    const k=e.target.closest('[data-kunye]'); if(k){ openKunye(+k.dataset.kunye); return; }
+    const r=e.target.closest('.drow'); if(r){ const t=r.dataset.t, i=termIndex(t), x=DEF.find(y=>y.t===t);
+      if(i>=0) openTerm(i,r.dataset.s?[+r.dataset.s]:(x?x.s:null)); else openPhrase(t); }
+  };
+}
+function refreshStars(){ document.querySelectorAll('[data-star]').forEach(b=>{ const on=defHas(TERMS[+b.dataset.star]); b.classList.toggle('on',on); b.textContent=on?'★':'☆'; }); }
+
+// =================== ARAMA KUTUSU · GEÇMİŞ ===================
+let SUG=[], SUGI=-1, HISTMODE=false;
+const HKEY='nadide-gecmis', HMAX=100;
+function histGet(){ try{ const a=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function histAdd(s){ s=String(s).trim(); if(!s) return; const f=fold(s); const a=[s,...histGet().filter(x=>fold(x)!==f)].slice(0,HMAX); try{ localStorage.setItem(HKEY,JSON.stringify(a)); }catch(e){} }
+function showHist(){
+  const box=$('sugg'), h=histGet(); HISTMODE=true; SUG=h; SUGI=-1; box.classList.add('hist');
+  box.innerHTML=(h.length?`<div class="hh">Son aramalar · ${h.length} <button type="button" id="histclr">Geçmişi temizle</button></div>`+h.map((s,k)=>`<div class="hi" data-k="${k}"><b>${esc(s)}</b></div>`).join(''):'<div class="hh">Henüz arama geçmişi yok</div>')+
+    '<div class="tip">Yazdıkça liste süzülür; kelime listede yoksa külliyatta nerelerde geçtiği gösterilir. Enter ile kelimenin sayfası açılır.</div>';
+  box.classList.add('on');
+  const c=$('histclr'); if(c) c.onmousedown=e=>{e.preventDefault(); try{localStorage.removeItem(HKEY);}catch(x){} showHist();};
+}
+function suggest(){
+  const raw=$('q').value.trim(), box=$('sugg'); HISTMODE=false; box.classList.remove('hist');
+  if(!raw){ showHist(); return; }
+  if(raw.length<2){ box.classList.remove('on'); return; }
+  buildFold(); const q=fold(raw).replace(/\s+/g,' '), words=q.split(' ').length, out=[];
+  for(let i=0;i<TERMS.length;i++){ const nw=NW[i]; if(words===1?nw!==0:nw!==words) continue; if(FOLD[i].startsWith(q)) out.push(i); }
+  if(words===1&&FORM2ROOT.has(q)){ const r=FORM2ROOT.get(q); if(!out.includes(r)) out.unshift(r); }
+  out.sort((a,b)=>TOT[b]-TOT[a]); SUG=out.slice(0,8); SUGI=-1;
+  if(!SUG.length){ box.classList.remove('on'); return; }
+  box.innerHTML=SUG.map((i,k)=>`<div data-k="${k}"><b>${esc(TERMS[i])}</b><span>${fmt(TOT[i])} kez</span></div>`).join('')+'<div class="tip">Enter: kelimenin sayfası · aşağı ok: öneriler</div>';
+  box.classList.add('on');
+}
+function pickSug(k){ $('sugg').classList.remove('on'); if(HISTMODE){ $('q').value=SUG[k]; syncClr(); return runSearch(); } $('q').value=TERMS[SUG[k]]; syncClr(); onQueryChanged(); openTerm(SUG[k]); }
+function runSearch(){
+  const raw=$('q').value.trim(); $('sugg').classList.remove('on'); HISTMODE=false; if(!raw) return;
+  if(VIEW==='nadide') onQueryChanged();
+  const {hit,words}=resolve(raw);
+  if(hit>=0) return openTerm(hit);
+  if(words>=2) return openPhrase(raw);
+  notFound(raw);
+}
+function syncClr(){ $('qclr').hidden=!$('q').value; }
+const onQueryChanged=debounce(computeOzgu,220);
+
+// =================== kurulum (telefona yükleme) ===================
+let DEFERRED=null;
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const onWeb=/^https?:$/.test(location.protocol);
+function setupInstall(){
+  const can=onWeb&&!isApp();
+  $('installbtn').hidden=!can; $('m-install').hidden=!can;
+  const go=async()=>{ if(DEFERRED){ DEFERRED.prompt(); try{await DEFERRED.userChoice;}catch(e){} DEFERRED=null; } else $('installdlg').showModal(); };
+  $('installbtn').onclick=go; $('m-install').onclick=()=>{ $('moredlg').close(); go(); };
+}
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); DEFERRED=e; setupInstall(); });
+window.addEventListener('appinstalled',()=>{ $('installbtn').hidden=true; $('m-install').hidden=true; });
+if(onWeb&&'serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// uygulama olarak açıldıysa bütün metinleri arka planda önbelleğe al (internetsiz kullanım)
+function prefetchAll(){
+  if(!onWeb||!isApp()||!('serviceWorker' in navigator)||!navigator.serviceWorker.controller) return;
+  let k=0; const next=()=>{ if(k>=SECS.length) return; const id=k++; fetch('data/t/'+id+'.js?v='+BUST).catch(()=>{}).finally(()=>setTimeout(next,40)); };
+  setTimeout(()=>{for(let j=0;j<4;j++) next();},4000);
 }
 
 // =================== bağlantılar ===================
-function setMode(m){ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); $('m-ozgu').classList.toggle('hidden',m!=='ozgu'); $('m-ara').classList.toggle('hidden',m!=='ara'); if(m==='ara') setTimeout(()=>$('a-q').focus(),50); }
-const debounce=(f,ms)=>{let h;return()=>{clearTimeout(h);h=setTimeout(f,ms);};};
 function initUI(){
   $('o-book').innerHTML='<option value="-1">Tüm kitaplar</option>'+BOOKS.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
-  $('o-book').value='0';
-  fillSec();
+  $('o-book').value='0'; fillSec();
   $('o-book').onchange=()=>{fillSec();computeOzgu();};
   $('o-sec').onchange=()=>{fillRef();computeOzgu();};
-  $('o-ref').onchange=()=>{fillRef();computeOzgu();};
-  $('o-kind').onchange=computeOzgu;  $('o-filter').oninput=debounce(computeOzgu,250);
+  $('o-ref').onchange=computeOzgu; $('o-kind').onchange=computeOzgu;
   $('o-sort').onclick=()=>{O.sort=O.sort==='cnt'?'alpha':'cnt';$('o-sort').textContent=O.sort==='cnt'?'Sıklığa göre':'Alfabetik';computeOzgu();};
   $('o-csv').onclick=csvOzgu;
-  $('o-list').onclick=e=>{const sb=e.target.closest('[data-show]'); if(sb){openWord(+sb.dataset.show,[]);return;} const it=e.target.closest('.item');if(!it)return;const i=+it.dataset.i;const sids=[];for(let p=POFF[i];p<POFF[i+1];p++) if(O.tgt[PSID[p]]) sids.push(PSID[p]);openWord(i,sids);};
-  $('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);};
-  const q=$('a-q');
-  q.oninput=debounce(suggest,120);
+  $('o-list').addEventListener('click',e=>{
+    const st=e.target.closest('[data-star]'); if(st){ e.stopPropagation(); const i=+st.dataset.star; defToggle(TERMS[i],'t',ctxSids(i)); refreshStars(); return; }
+    const op=e.target.closest('[data-open]'); if(op){ openTerm(+op.dataset.open); return; }
+    const it=e.target.closest('.item'); if(it){ const i=+it.dataset.i; openTerm(i,ctxSids(i)); }
+  });
+  $('w-card').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o&&!e.target.closest('#k-res')) openTerm(+o.dataset.open); });
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v; if(v==='defter'){DV.b=-1;DV.s=-1;renderDefter();} show(v); });
+  const q=$('q');
+  const dSuggest=debounce(suggest,120);
+  q.addEventListener('input',()=>{ syncClr(); dSuggest(); if(VIEW!=='nadide'&&q.value.trim()) show('nadide'); onQueryChanged(); });
   q.onkeydown=e=>{
-    const on=$('a-sugg').classList.contains('on');
-    if(e.key==='ArrowDown'&&on){SUGI=Math.min(SUG.length-1,SUGI+1);e.preventDefault();}
+    const on=$('sugg').classList.contains('on'), n=$('sugg').querySelectorAll('[data-k]').length;
+    if(e.key==='ArrowDown'&&on){SUGI=Math.min(n-1,SUGI+1);e.preventDefault();}
     else if(e.key==='ArrowUp'&&on){SUGI=Math.max(-1,SUGI-1);e.preventDefault();}
-    else if(e.key==='Enter'){ if(on&&SUGI>=0) pickSug(SUGI); else runSearch(); return; }
-    else if(e.key==='Escape'){$('a-sugg').classList.remove('on');return;}
+    else if(e.key==='Enter'){ if(on&&SUGI>=0) pickSug(SUGI); else runSearch(); q.blur(); return; }
+    else if(e.key==='Escape'){$('sugg').classList.remove('on');return;}
     else return;
-    $('a-sugg').querySelectorAll('[data-k]').forEach(d=>{const on=+d.dataset.k===SUGI; d.classList.toggle('act',on); if(on) d.scrollIntoView({block:'nearest'});});
+    $('sugg').querySelectorAll('[data-k]').forEach(d=>{const a=+d.dataset.k===SUGI; d.classList.toggle('act',a); if(a) d.scrollIntoView({block:'nearest'});});
   };
+  q.onfocus=()=>{ if(!q.value.trim()) showHist(); else suggest(); };
   q.onclick=()=>{ if(!q.value.trim()) showHist(); };
-  $('a-histbtn').onmousedown=e=>{ e.preventDefault(); q.focus(); setTimeout(showHist,120); };
-  $('a-sugg').onmousedown=e=>{const d=e.target.closest('[data-k]');if(d){e.preventDefault();pickSug(+d.dataset.k);}};
-  q.onblur=()=>setTimeout(()=>$('a-sugg').classList.remove('on'),100);
-  $('a-go').onclick=runSearch;
-  document.querySelector('.examples').onclick=e=>{const b=e.target.closest('button');if(b&&b.id!=='a-histbtn'){q.value=b.textContent;runSearch();}};
-  $('a-text').onclick=e=>{const b=e.target.closest('[data-t]');if(b){q.value=TERMS[+b.dataset.t];showTerm(+b.dataset.t);}};
-  $('ctx-x').onclick=closeCtx; $('scrim').onclick=closeCtx;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCtx();});
+  q.onblur=()=>setTimeout(()=>$('sugg').classList.remove('on'),150);
+  $('sugg').onmousedown=e=>{ const d=e.target.closest('[data-k]'); if(d){ e.preventDefault(); pickSug(+d.dataset.k); } };
+  $('qclr').onclick=()=>{ q.value=''; syncClr(); computeOzgu(); q.focus(); };
   $('helpbtn').onclick=()=>$('help').showModal();
+  $('morebtn').onclick=()=>$('moredlg').showModal();
+  $('m-help').onclick=()=>{ $('moredlg').close(); $('help').showModal(); };
+  renderShelf(); defBadge(); setupInstall();
+  try{ history.replaceState({v:'nadide'},''); }catch(e){}
 }
 
 (async function(){
   try{
     await loadScript('data/sections.js');
     $('loadmsg').textContent='Kelime dizini yükleniyor…';
-    // önce yalnız kelimeler (küçük) — program bunlarla açılır; kelime grupları arkadan gelir
     const np=window.INDEX_PARTS||1, wp=window.WORD_PARTS;
     await loadParts(1,wp);
     $('loadmsg').textContent='Neredeyse hazır…';
     await new Promise(r=>setTimeout(r,30));
     parseIndex(); initUI(); computeOzgu();
+    const nWords=SECS.reduce((a,s)=>a+s.w,0); let nk=0; for(let i=0;i<NW.length;i++) if(NW[i]===0) nk++;
+    const st=`${BOOKS.length} kitap · ${SECS.length} bölüm<br>${fmt(nWords)} kelime · ${fmt(nk)} kök`;
+    $('stats').innerHTML=st; $('mstats').innerHTML=st.replace('<br>',' · ');
+    $('loader').classList.add('done'); setTimeout(()=>{$('loader').hidden=true;},450);
     if(wp<np) loadParts(wp+1,np).then(()=>{ parseIndex(); GROUPS_READY=true; if($('o-kind').value==='g') computeOzgu(); },()=>{});
     else GROUPS_READY=true;
-    const nWords=SECS.reduce((a,s)=>a+s.w,0); let nk=0; for(let i=0;i<NW.length;i++) if(NW[i]===0) nk++;
-    $('stats').textContent=`${BOOKS.length} kitap · ${SECS.length} bölüm · ${fmt(nWords)} kelime · ${fmt(nk)} farklı kök`;
-    $('loader').classList.add('done');
+    prefetchAll();
   }catch(e){
-    $('loadmsg').innerHTML='Veriler yüklenemedi.<br>Sayfayı yenileyin; sorun sürerse internet bağlantınızı kontrol edin.';
-    document.querySelector('#loader .spin').remove();
+    $('loadmsg').innerHTML='Veriler yüklenemedi.<br>Sayfayı yenileyin; sorun sürerse “data” klasörünün programın yanında olduğundan emin olun.';
+    const sp=document.querySelector('#loader .spin'); if(sp) sp.remove();
+    console.error(e);
   }
 })();
 </script>
