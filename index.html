@@ -216,6 +216,13 @@ mark.n{background:var(--hl2)}
 .cover::after{content:"";position:absolute;left:50%;top:22%;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);border:1px solid rgba(214,180,107,.7)}
 .cover .ct{position:absolute;left:18px;right:12px;top:40%;font:600 19px/1.12 var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.4);letter-spacing:.01em}
 .cover .cs{position:absolute;left:18px;right:12px;bottom:18%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(236,217,166,.75)}
+.cover.photo{background:none;box-shadow:none;border-radius:0;aspect-ratio:auto;align-self:end}
+.cover.photo::before,.cover.photo::after{display:none}
+.cover.photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25)) drop-shadow(0 14px 16px rgba(0,0,0,.28))}
+.cover.photo:hover{box-shadow:none}
+.cover .cno{position:absolute;right:6%;bottom:7%;min-width:30px;height:30px;border-radius:50%;background:#1f4a3c;color:#f0d78a;border:1.5px solid #d6b46b;font:700 17px/27px var(--serif);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.bookname{display:block;text-align:center;font:600 16px/1.2 var(--serif);color:var(--ink);margin-top:10px}
+.shelf .slot{display:flex;flex-direction:column;justify-content:flex-end}
 .shelfrow{grid-column:1/-1;height:10px;margin:-14px -22px 0;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent);border-top:1px solid var(--line)}
 
 /* künye & tablo */
@@ -519,7 +526,12 @@ function secsOf(i){ const a=[]; for(let p=POFF[i];p<POFF[i+1];p++) a.push(PSID[p
 function cntIn(i,sid){ for(let p=POFF[i];p<POFF[i+1];p++) if(PSID[p]===sid) return PCNT[p]; return 0; }
 function secList(i,tgt){const a=[];for(let p=POFF[i];p<POFF[i+1];p++) if(tgt[PSID[p]]) a.push(SECS[PSID[p]].t+(PCNT[p]>1?' ('+PCNT[p]+')':''));return a;}
 const COVERS=[['#1f4a3c','#123027'],['#6b1f2a','#3f1118'],['#1e2f52','#111b33'],['#5a3a1d','#33200f'],['#2f4a1f','#1a2c10'],['#4a1f4a','#2a102a']];
-function coverHTML(b,extra){ const c=COVERS[b%COVERS.length]; return `<button class="cover" data-b="${b}" style="--c1:${c[0]};--c2:${c[1]}"><span class="ct">${esc(BOOKS[b].name)}</span><span class="cs">${BOOKS[b].sections.length} bölüm</span>${extra||''}</button>`; }
+const COVER_IMG={"Sözler":"s","Mektubat":"m","Lem'alar":"l","Şuâlar":"sua","Tarihçe-i Hayat":"th","Mesnevî-i Nuriye":"mn","İşaratü'l-İ'caz":"ii","Sikke-i Tasdik-i Gaybî":"stg","Barla Lâhikası":"bl","Kastamonu Lâhikası":"kl","Emirdağ Lâhikası 1":"el1","Emirdağ Lâhikası 2":"el2","Asâ-yı Musa":"am","Muhakemat":"muh","İman ve Küfür Muvazeneleri":"ikm"};
+function coverHTML(b,extra){
+  const nm=BOOKS[b].name, im=COVER_IMG[nm];
+  if(im){ const no=(nm.match(/ (\d)$/)||[])[1];
+    return `<button class="cover photo" data-b="${b}" title="${esc(nm)}"><img src="covers/ktb_${im}.webp" alt="${esc(nm)}" loading="lazy">${no?`<span class="cno">${no}</span>`:''}</button>`; }
+  const c=COVERS[b%COVERS.length]; return `<button class="cover" data-b="${b}" style="--c1:${c[0]};--c2:${c[1]}"><span class="ct">${esc(BOOKS[b].name)}</span><span class="cs">${BOOKS[b].sections.length} bölüm</span>${extra||''}</button>`; }
 
 // =================== metin içinde bulma ===================
 function findInBlock(txt,qkeys){
@@ -867,7 +879,7 @@ function buildUni(){ if(SECUNI) return; SECUNI=new Uint32Array(SECS.length); BOO
   for(let i=0;i<TERMS.length;i++){ if(NW[i]!==0) continue; const a=POFF[i],e=POFF[i+1]; if(e-a===1) SECUNI[PSID[a]]++;
     let b=SECS[PSID[a]].b, one=true; for(let p=a+1;p<e;p++) if(SECS[PSID[p]].b!==b){one=false;break;} if(one) BOOKUNI[b]++; } }
 function renderShelf(){
-  $('shelf').innerHTML=BOOKS.map((b,i)=>coverHTML(i)).join('');
+  $('shelf').innerHTML=BOOKS.map((b,i)=>`<div class="slot">${coverHTML(i)}<span class="bookname">${esc(b.name)}</span></div>`).join('');
   $('shelf').onclick=e=>{ const c=e.target.closest('.cover'); if(c) openBook(+c.dataset.b); };
 }
 function openBook(b){ renderBook(b); show('book',{b}); }
