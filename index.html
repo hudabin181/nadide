@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3eee3; --paper:#fbf8f1; --panel:#fffdf8; --ink:#1b231f; --muted:#6a6455; --faint:#9b9483; --line:#e6ddc8; --line2:#efe8d8;
+  --bg:#f3eee3; --paper:#fbf8f1; --panel:#fffdf8; --ink:#1b231f; --muted:#5f594b; --faint:#8a8372; --line:#e6ddc8; --line2:#efe8d8;
   --accent:#1f4a3c; --accent-2:#2b6753; --accent-ink:#fff; --accent-soft:#e7efe9; --gold:#a5823a; --gold-2:#c9a457; --gold-soft:#f4ecd8;
   --side:#163a2e; --side-2:#1d4a3b; --side-ink:#efe6cf; --side-muted:#a9b9a8;
   --hl:rgba(201,160,70,.34); --hl2:rgba(43,103,83,.20);
@@ -39,7 +39,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+body,button,select,input{font-variant-numeric:lining-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(1200px 600px at 80% -10%,rgba(201,164,87,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(31,74,60,.07),transparent 60%);background-attachment:fixed}
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
@@ -140,11 +141,44 @@ mark.n{background:var(--hl2)}
 .item .no{color:var(--faint);font-size:12px;text-align:right}
 .item .w{font:600 22px/1.25 var(--serif)}
 .item .cnt{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.item .meta{grid-column:2/4;font-size:12.5px;color:var(--faint);line-height:1.5}
-.item .meta span+span::before{content:" · "}
-.item .meta b{color:var(--gold);font-weight:600}
-.item .also{grid-column:2/4;font-size:12.5px;color:var(--muted);background:var(--gold-soft);border-radius:8px;padding:4px 10px;margin-top:5px;justify-self:start}
-.item .also b{color:var(--ink)} .item .also em{font-style:normal;color:var(--gold)}
+.item .meta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;line-height:1.4}
+.item .meta span{border-radius:7px;padding:2px 9px}
+.item .meta .mb{background:var(--accent);color:#f3ead2;font-weight:600}
+.item .meta .ms{background:var(--accent-soft);color:var(--accent)}
+.item .meta .mf{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:help}
+.item .also,.item .cpy{grid-column:2/4;font-size:12.5px;color:var(--muted);margin-top:6px}
+.item .also em{font-style:normal;font-weight:600;color:var(--gold)}
+.item .cpy{color:var(--faint);font-style:italic}
+.item .cnt b{font:600 19px var(--serif);color:var(--accent)}
+
+/* hoş geldiniz */
+.welcome{background:linear-gradient(135deg,var(--panel),var(--gold-soft));border-color:rgba(201,164,87,.45)}
+.welcome .wx{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;color:var(--faint);cursor:pointer}
+.welcome .wt{font:600 32px/1.15 var(--serif);margin:0 0 8px}
+.welcome .wt em{color:var(--gold)}
+.welcome .wl{font-size:15.5px;color:var(--muted);margin:0;max-width:68ch}
+.welcome .wl b{color:var(--ink)}
+.wsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.wsteps div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.wsteps span{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--side);color:var(--gold-2);display:grid;place-items:center;font:600 18px var(--serif)}
+.wsteps b{font-size:15px}
+.wsteps small{color:var(--muted);font-size:13px;line-height:1.4}
+
+/* seçim kartı */
+.step{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:15px}
+.step .sn{width:24px;height:24px;border-radius:50%;background:var(--side);color:var(--gold-2);display:inline-grid;place-items:center;font:600 14px var(--serif);flex:none;align-self:center}
+.step small{color:var(--faint);font-size:12.5px}
+.bchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.bchips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;cursor:pointer;font:600 17px var(--serif);color:var(--ink);transition:.12s;white-space:nowrap}
+.bchips button:hover{border-color:var(--gold-2)}
+.bchips button.on{background:var(--side);border-color:var(--side);color:#f3e6c4;box-shadow:0 4px 12px rgba(23,58,47,.25)}
+.pickrow{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;padding-top:18px;border-top:1px dashed var(--line)}
+.pk{min-width:0}
+.selwrap{position:relative}
+.selwrap select{appearance:none;-webkit-appearance:none;font:600 18px var(--serif);color:var(--accent);background:var(--accent-soft);border:1px solid transparent;border-radius:10px;padding:8px 40px 8px 14px;cursor:pointer;max-width:100%;min-width:220px}
+.selwrap select:hover{border-color:var(--gold-2)}
+.selwrap::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pickrow .seg button{font-size:14px;padding:8px 14px}
 .star{border:0;background:none;cursor:pointer;color:var(--faint);font-size:19px;line-height:1;padding:2px 4px;border-radius:8px;align-self:center}
 .star:hover{color:var(--gold)}
 .star.on{color:var(--gold-2)}
@@ -226,6 +260,8 @@ mark.n{background:var(--hl2)}
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .kpi b{display:block;font:600 34px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
 .kpi span{font-size:12.5px;color:var(--muted)}
+.kpis.sm{grid-template-columns:repeat(3,minmax(0,140px));margin:14px 0 0}
+.kpis.sm .kpi{padding:10px 14px}.kpis.sm .kpi b{font-size:28px}
 .topw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px}
 .tw{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer}
 .tw:hover{background:var(--accent-soft)}
@@ -311,7 +347,12 @@ dialog li{margin:7px 0}
   .tabbar button.on{color:var(--gold-2)}
   .tabbar .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--gold-2);color:#1b231f;font-size:10px;border-radius:999px;padding:0 6px}
   .card{padding:20px 18px;border-radius:14px}
-  .sentence,.sentence select{font-size:21px}
+  .bchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 16px;padding:2px 18px 6px;scrollbar-width:none}
+  .bchips::-webkit-scrollbar{display:none}
+  .pickrow{gap:14px}
+  .pk,.selwrap select{width:100%}
+  .pickrow .seg{display:flex;width:100%}.pickrow .seg button{flex:1;padding:8px 6px;font-size:13px}
+  .welcome .wt{font-size:26px}
   .item{grid-template-columns:28px 1fr auto 30px}
   .bk,.sc{grid-template-columns:minmax(0,1fr) 84px 54px}
   .sc{padding-left:22px}.pas{margin-left:10px}
@@ -377,21 +418,31 @@ dialog li{margin:7px 0}
 
       <!-- NÂDİDE KELİMELER -->
       <section class="view" id="v-nadide">
-        <div class="card orn">
-          <p class="eyebrow">Cümleyi kurun</p>
-          <div class="sentence">
-            <span class="pick"><select id="o-book" aria-label="Kitap"></select></span>
-            <span id="o-ki">kitabının</span>
-            <span class="pick o-one"><select id="o-sec" aria-label="Bölüm"></select></span>
-            <span class="o-one">geçen, ama</span>
-            <span class="pick o-one"><select id="o-ref" aria-label="Karşılaştırma"></select></span>
-            <span class="o-one">geçmeyen</span>
-            <span class="o-all" hidden>yalnız tek bir kitapta geçen</span>
-            <span class="pick"><select id="o-kind" aria-label="Tür">
-              <option value="w">kelimeler</option>
-              <option value="g">kelime grupları</option>
-            </select></span>
+        <div class="card welcome" id="welcome" hidden>
+          <button class="wx" id="welcome-x" title="Kapat">×</button>
+          <p class="eyebrow">Hoş geldiniz</p>
+          <h2 class="wt">Risale-i Nur’un <em>nâdide</em> kelimeleri</h2>
+          <p class="wl">Nâdide, külliyatta <b>yalnız bir kitapta ya da tek bir bölümde</b> geçen kelimeleri bulur; her kelimenin nerede ve hangi kelimelerle birlikte geçtiğini gösterir.</p>
+          <div class="wsteps">
+            <div><span>1</span><b>Kitabı seçin</b><small>Aşağıdan bir kitaba, isterseniz bir bölüme dokunun.</small></div>
+            <div><span>2</span><b>Kelimeye dokunun</b><small>Geçtiği cümleleri ve yanındaki kelimeleri görün.</small></div>
+            <div><span>3</span><b>☆ ile saklayın</b><small>Beğendiklerinizi Defterim’e ekleyin.</small></div>
           </div>
+          <p class="wl" style="margin:14px 0 0">Bir kelimeyi doğrudan aramak için en üstteki kutuya yazın. <button class="lnk" id="welcome-ok">Anladım, kapat</button></p>
+        </div>
+        <div class="card orn pickcard">
+          <div class="step"><span class="sn">1</span><b>Kitap</b></div>
+          <div class="bchips" id="bookchips"></div>
+          <div class="pickrow">
+            <div class="pk" id="secbox"><div class="step"><span class="sn">2</span><b>Bölüm</b><small>isteğe bağlı</small></div>
+              <div class="selwrap"><select id="o-sec" aria-label="Bölüm"></select></div></div>
+            <div class="pk" id="refbox" hidden><div class="step"><span class="sn">3</span><b>Nerede geçmesin?</b></div>
+              <div class="seg" id="refseg"></div></div>
+            <div class="pk"><div class="step"><b>Göster</b></div>
+              <div class="seg" id="kindseg"><button data-k="w" class="on">Kelimeler</button><button data-k="g">Kelime grupları</button></div></div>
+          </div>
+          <select id="o-book" hidden></select><select id="o-ref" hidden></select>
+          <select id="o-kind" hidden><option value="w">kelimeler</option><option value="g">kelime grupları</option></select>
         </div>
         <div class="card">
           <div class="reshead">
@@ -639,18 +690,26 @@ function autosize(){
 window.addEventListener('resize',debounce(autosize,100));
 function fillSec(){
   const b=+$('o-book').value;
-  $('o-ki').textContent=b<0?'içinde':'kitabının';
-  document.querySelectorAll('.o-one').forEach(e=>e.hidden=b<0);
-  document.querySelectorAll('.o-all').forEach(e=>e.hidden=b>=0);
-  if(b<0){ $('o-sec').innerHTML='<option value="-1">yalnız tek bir kitapta</option>'; return fillRef(); }
-  $('o-sec').innerHTML='<option value="-1">tamamında</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)} bölümünde</option>`).join('');
+  $('secbox').hidden=b<0;
+  if(b<0){ $('o-sec').innerHTML='<option value="-1">—</option>'; return fillRef(); }
+  $('o-sec').innerHTML='<option value="-1">Kitabın tamamı</option>'+BOOKS[b].sections.map(id=>`<option value="${id}">${esc(SECS[id].t)}</option>`).join('');
   fillRef();
 }
 function fillRef(){
   const b=+$('o-book').value, s=+$('o-sec').value, cur=$('o-ref').value;
-  $('o-ref').innerHTML = b<0 ? '<option value="all">başka hiçbir kitapta</option>' : s<0 ? '<option value="all">külliyatın diğer kitaplarında</option>'
-    : `<option value="all">külliyatın başka hiçbir yerinde</option><option value="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</option>`;
-  if(s>=0 && cur==='book') $('o-ref').value='book';
+  $('o-ref').innerHTML='<option value="all">all</option><option value="book">book</option>';
+  $('o-ref').value=(b>=0&&s>=0&&cur==='book')?'book':'all';
+  $('refbox').hidden=!(b>=0&&s>=0);
+  if(b>=0) $('refseg').innerHTML=`<button data-r="all">Külliyatın başka hiçbir yerinde</button><button data-r="book">${esc(sfx(BOOKS[b].name,'in'))} diğer bölümlerinde</button>`;
+  syncPick();
+}
+// görsel seçicileri gizli seçimlerle eşitle
+function syncPick(){
+  const b=$('o-book').value;
+  document.querySelectorAll('#bookchips button').forEach(x=>x.classList.toggle('on',x.dataset.b===b));
+  document.querySelectorAll('#refseg button').forEach(x=>x.classList.toggle('on',x.dataset.r===$('o-ref').value));
+  document.querySelectorAll('#kindseg button').forEach(x=>x.classList.toggle('on',x.dataset.k===$('o-kind').value));
+  const on=document.querySelector('#bookchips button.on'); if(on&&on.scrollIntoView&&VIEW==='nadide'){ const p=on.parentElement; p.scrollTo({left:on.offsetLeft-p.offsetLeft-20,behavior:'smooth'}); }
 }
 function computeOzgu(){
   const b=+$('o-book').value, s=+$('o-sec').value, ref=$('o-ref').value, kind=$('o-kind').value, N=SECS.length;
@@ -730,14 +789,17 @@ function moreOzgu(){
   const end=Math.min(O.res.length,O.shown+300); let h='';
   for(let k=O.shown;k<end;k++){
     const [i,c,bk]=O.res[k]; const meta=[];
-    if(O.all) meta.push(`<b>${esc(BOOKS[bk].name)}</b>`);
-    if(NW[i]===0){const f=formsOf(i); if(f.length>1) meta.push(`<span>${f.length} yazılış: ${esc(f.slice(0,8).join(', '))}${f.length>8?'…':''}</span>`);}
-    if(O.whole) meta.push(`<span>${esc(secList(i,O.tgt).join(', '))}</span>`);
+    if(O.all) meta.push(`<span class="mb">${esc(BOOKS[bk].name)}</span>`);
+    if(O.whole){ const sl=secList(i,O.tgt); meta.push(`<span class="ms">${esc(sl.slice(0,6).join(' · '))}${sl.length>6?` · +${sl.length-6} bölüm`:''}</span>`); }
+    if(NW[i]===0){const f=formsOf(i); if(f.length>1) meta.push(`<span class="mf" title="${esc(f.join(', '))}">${f.length} yazılış</span>`);}
+    // seçilen alanın dışında: başka yerler ve derleme kopyaları
+    const oth=new Map(), cps=new Set();
+    for(let p=POFF[i];p<POFF[i+1];p++){ if(O.tgt[PSID[p]]) continue; const b=SECS[PSID[p]].b; if(isCopy(p)) cps.add(b); else oth.set(b,(oth.get(b)||0)+PCNT[p]); }
     let also='';
-    if(TOT[i]>c){ const d=bookDist(i), cp=copyBooks(i);
-      also=`<div class="also">Külliyatta toplam <b>${fmt(TOT[i])}</b> kez: `+d.slice(0,5).map(([b,n])=>`${esc(BOOKS[b].name)} ${n}${cp.has(b)?' <em>(kopya)</em>':` <em>(${pct(n,TOT[i])})</em>`}`).join(' · ')+(d.length>5?` · +${d.length-5} kitap`:'')+'</div>'; }
+    if(oth.size) also+=`<div class="also">Seçilen yerin dışında da geçer: `+[...oth].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([b,n])=>`${esc(BOOKS[b].name)} <em>${n}</em>`).join(' · ')+(oth.size>4?` · +${oth.size-4}`:'')+'</div>';
+    if(cps.size) also+=`<div class="cpy">Derlemelerde aynen alıntılanmış: ${[...cps].map(b=>esc(BOOKS[b].name)).join(', ')}</div>`;
     const on=defHas(TERMS[i]);
-    h+=`<div class="item" data-i="${i}"><div class="no tnum">${k+1}</div><div class="w">${esc(TERMS[i])}</div><div class="cnt tnum">${c} kez</div><button class="star${on?' on':''}" data-star="${i}" title="${on?'Defterden çıkar':'Defterime ekle'}">${on?'★':'☆'}</button>${meta.length?`<div class="meta">${meta.map(x=>x.startsWith('<span')?x:'<span>'+x+'</span>').join('')}</div>`:''}${also}</div>`;
+    h+=`<div class="item" data-i="${i}"><div class="no tnum">${k+1}</div><div class="w">${esc(TERMS[i])}</div><div class="cnt"><b>${c}</b> kez</div><button class="star${on?' on':''}" data-star="${i}" title="${on?'Defterden çıkar':'Defterime ekle'}">${on?'★':'☆'}</button>${meta.length?`<div class="meta">${meta.join('')}</div>`:''}${also}</div>`;
   }
   $('o-list').insertAdjacentHTML('beforeend',h); O.shown=end;
   $('o-more').innerHTML=O.shown<O.res.length?`<button class="ghost" id="o-morebtn">Daha fazla göster · ${fmt(O.res.length-O.shown)} kaldı</button>`:'';
@@ -820,11 +882,12 @@ async function renderWord(){
     <button class="starbtn${on?' on':''}" id="w-star">${on?'★ Defterimde':'☆ Defterime ekle'}</button></div>
     <div id="w-badge"></div><div id="w-forms" style="margin-top:12px"></div>
     <div class="tabs"><button class="on" data-t="yer">Geçtiği yerler</button><button data-t="kom">Yanındaki kelimeler</button></div>
+    <p class="lead tabhint" id="w-hint">Kitaba dokunun, bölümleri açılsın; bölüme dokunun, kelimenin geçtiği cümleler gelsin.</p>
     <div id="w-yer"><div class="spin"></div></div><div id="w-kom" hidden></div>`;
   if(CUR.kind==='phrase'){ const r=await phrasePer(CUR.raw,SEARCH_TOKEN); if(tok!==SEARCH_TOKEN.v) return; per=r.per; matcher=r.matcher; }
   CUR.per=per; CUR.matcher=matcher;
   let total=0, nsec=0; const bks=new Set(); for(let s=0;s<per.length;s++) if(per[s]){total+=per[s];nsec++;bks.add(SECS[s].b);}
-  $('w-sub').innerHTML=total?`Külliyatta <b class="tnum">${fmt(total)}</b> kez · <b class="tnum">${bks.size}</b> kitapta · <b class="tnum">${nsec}</b> bölümde geçiyor.`:'Külliyatta bulunamadı.';
+  $('w-sub').innerHTML=total?`<div class="kpis sm"><div class="kpi"><b>${fmt(total)}</b><span>kez geçiyor</span></div><div class="kpi"><b>${bks.size}</b><span>kitapta</span></div><div class="kpi"><b>${nsec}</b><span>bölümde</span></div></div>`:'Külliyatta bulunamadı.';
   // nâdidelik: derleme kopyaları sayılmaz
   let eB=bks, eS=[...per.keys()].filter(s=>per[s]>0), cpN=0;
   if(i>=0&&NW[i]===0){ eS=[]; for(let p=POFF[i];p<POFF[i+1];p++){ if(isCopy(p)) cpN+=PCNT[p]; else eS.push(PSID[p]); } eB=new Set(eS.map(s=>SECS[s].b)); }
@@ -835,6 +898,7 @@ async function renderWord(){
   c.querySelector('.tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     c.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
     $('w-yer').hidden=b.dataset.t!=='yer'; $('w-kom').hidden=b.dataset.t!=='kom';
+    $('w-hint').textContent=b.dataset.t==='yer'?'Kitaba dokunun, bölümleri açılsın; bölüme dokunun, kelimenin geçtiği cümleler gelsin.':'Bu kelimeyle aynı cümlede ya da hemen yakınında en sık geçen kelimeler. Bir satıra dokununca ikisinin birlikte geçtiği cümleler açılır.';
     if(b.dataset.t==='kom'&&!$('w-kom').dataset.done){ $('w-kom').dataset.done=1; buildKom(); } };
 }
 function notFound(raw){
@@ -1103,10 +1167,16 @@ function prefetchAll(){
 // =================== bağlantılar ===================
 function initUI(){
   $('o-book').innerHTML='<option value="-1">Tüm kitaplar</option>'+BOOKS.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');
+  $('bookchips').innerHTML='<button data-b="-1">✦ Tüm kitaplar</button>'+BOOKS.map((b,i)=>`<button data-b="${i}">${esc(b.name)}</button>`).join('');
   $('o-book').value='0'; fillSec();
-  $('o-book').onchange=()=>{fillSec();computeOzgu();};
+  $('bookchips').onclick=e=>{ const c=e.target.closest('button'); if(!c) return; $('o-book').value=c.dataset.b; fillSec(); computeOzgu(); };
   $('o-sec').onchange=()=>{fillRef();computeOzgu();};
-  $('o-ref').onchange=computeOzgu; $('o-kind').onchange=computeOzgu;
+  $('refseg').onclick=e=>{ const c=e.target.closest('button'); if(!c) return; $('o-ref').value=c.dataset.r; syncPick(); computeOzgu(); };
+  $('kindseg').onclick=e=>{ const c=e.target.closest('button'); if(!c) return; $('o-kind').value=c.dataset.k; syncPick(); computeOzgu(); };
+  let wel=true; try{ wel=!localStorage.getItem('nadide-hosgeldin'); }catch(e){}
+  $('welcome').hidden=!wel;
+  const closeW=()=>{ $('welcome').hidden=true; try{localStorage.setItem('nadide-hosgeldin','1');}catch(e){} };
+  $('welcome-x').onclick=closeW; $('welcome-ok').onclick=closeW;
   $('o-sort').onclick=()=>{O.sort=O.sort==='cnt'?'alpha':'cnt';$('o-sort').textContent=O.sort==='cnt'?'Sıklığa göre':'Alfabetik';computeOzgu();};
   $('o-csv').onclick=csvOzgu;
   $('o-list').addEventListener('click',e=>{
